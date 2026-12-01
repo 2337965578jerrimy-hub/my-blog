@@ -117,8 +117,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary-focus);
 .download__name { font-weight: 600; }
 .download__desc { font-size: 14px; letter-spacing: -0.224px; color: var(--body-muted); }
 
-/* Contact */
-.contact__mail { display: inline-block; margin-top: 28px; font-family: var(--font-display); font-size: 21px; font-weight: 600; user-select: all; }
 
 /* Footer */
 .footer { background: var(--parchment); color: var(--ink-muted-80); padding: 40px 0 48px; font-size: 12px; letter-spacing: -0.12px; }

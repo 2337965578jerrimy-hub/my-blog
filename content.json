@@ -1,10 +1,9 @@
 {
   "site": {
-    "name": "我的博客",
+    "name": "Jerrimy工具站",
     "tagline": "收集有用的东西。",
     "intro": "笔记、工具，和可以直接拿走的文件。",
-    "author": "博主",
-    "contact": "you@example.com"
+    "author": "Jerrimy"
   },
   "posts": [
     {
