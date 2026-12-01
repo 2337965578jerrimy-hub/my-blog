@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>我的博客</title>
+  <meta name="description" content="收集有用的东西：笔记、工具和可以直接拿走的文件。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <nav class="gnav">
+    <div class="wrap">
+      <a class="gnav__brand" href="./" data-site="name">我的博客</a>
+      <a href="#posts">文章</a>
+      <a href="#resources">资源</a>
+      <a href="#downloads">下载</a>
+      <a href="#contact">联系</a>
+    </div>
+  </nav>
+  <nav class="subnav">
+    <div class="wrap">
+      <span class="subnav__title" data-site="name">我的博客</span>
+      <span class="subnav__links">
+        <a href="#posts">文章</a>
+        <a href="#resources">资源</a>
+        <a href="#downloads">下载</a>
+        <a class="btn btn--primary" href="#posts">开始阅读</a>
+      </span>
+    </div>
+  </nav>
+
+  <header class="tile tile--light hero">
+    <div class="wrap">
+      <p class="tagline">笔记 · 工具 · 下载</p>
+      <h1 class="hero-display" data-site="tagline">收集有用的东西。</h1>
+      <p class="lead" data-site="intro"></p>
+      <div class="tile__ctas">
+        <a class="btn btn--primary" href="#posts">阅读文章</a>
+        <a class="btn btn--secondary" href="#resources">浏览资源</a>
+      </div>
+      <div class="hero__stats">
+        <span><b id="count-posts">0</b>篇文章</span>
+        <span><b id="count-resources">0</b>个资源</span>
+        <span><b id="count-downloads">0</b>份下载</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="tile tile--parchment" id="posts">
+    <div class="wrap">
+      <h2 class="display-lg">文章与笔记</h2>
+      <p class="lead">方法、教程，和用过之后的记录。</p>
+      <div class="tile__body posts" id="post-list"></div>
+    </div>
+  </section>
+
+  <section class="tile tile--light" id="resources">
+    <div class="wrap">
+      <h2 class="display-lg">工具与链接</h2>
+      <p class="lead">常用，也值得推荐。</p>
+      <div class="chips" role="tablist" id="resource-tabs"></div>
+      <div class="tile__body resources" id="resource-list"></div>
+    </div>
+  </section>
+
+  <section class="tile tile--dark" id="downloads">
+    <div class="wrap">
+      <h2 class="display-lg">拿走即用。</h2>
+      <p class="lead">模板、清单和资料，点击即可下载。</p>
+      <div class="tile__body downloads" id="download-list"></div>
+    </div>
+  </section>
+
+  <section class="tile tile--light" id="contact">
+    <div class="wrap">
+      <h2 class="display-lg">有好东西想推荐给我？</h2>
+      <p class="lead">欢迎发邮件交流。</p>
+      <span class="contact__mail" data-site="contact"></span>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__links">
+        <a href="#posts">文章</a>
+        <a href="#resources">资源</a>
+        <a href="#downloads">下载</a>
+      </div>
+      <div class="footer__legal">版权所有 © <span id="year"></span> <span data-site="author"></span>。保留所有权利。</div>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+  <script>Blog.home();</script>
+</body>
+</html>

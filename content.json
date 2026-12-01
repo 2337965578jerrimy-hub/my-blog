@@ -1,0 +1,36 @@
+{
+  "site": {
+    "name": "我的博客",
+    "tagline": "收集有用的东西。",
+    "intro": "笔记、工具，和可以直接拿走的文件。",
+    "author": "博主",
+    "contact": "you@example.com"
+  },
+  "posts": [
+    {
+      "slug": "how-to-add-content",
+      "title": "如何往这个博客里添加内容",
+      "date": "2026-12-01",
+      "tags": ["使用说明"],
+      "summary": "写一篇 Markdown，在 content.json 里加一行，提交后网站自动更新。"
+    },
+    {
+      "slug": "design-notes",
+      "title": "这个博客的设计笔记",
+      "date": "2026-11-28",
+      "tags": ["设计"],
+      "summary": "大留白、黑白交替的区块、唯一的一种蓝：让内容自己说话。"
+    }
+  ],
+  "resources": [
+    { "name": "MDN Web Docs", "url": "https://developer.mozilla.org/zh-CN/", "category": "开发", "desc": "最可靠的 Web 技术文档，HTML、CSS、JavaScript 都查这里。" },
+    { "name": "Can I use", "url": "https://caniuse.com/", "category": "开发", "desc": "查某个前端特性在各浏览器里的支持情况。" },
+    { "name": "Google Fonts", "url": "https://fonts.google.com/", "category": "设计", "desc": "免费可商用的网页字体库。" },
+    { "name": "Coolors", "url": "https://coolors.co/", "category": "设计", "desc": "快速生成和调整配色方案。" },
+    { "name": "Excalidraw", "url": "https://excalidraw.com/", "category": "效率", "desc": "手绘风格的在线白板，画草图和流程图很快。" },
+    { "name": "Squoosh", "url": "https://squoosh.app/", "category": "效率", "desc": "在浏览器里压缩图片，不上传服务器。" }
+  ],
+  "downloads": [
+    { "name": "Markdown 文章模板", "file": "files/post-template.md", "size": "1 KB", "desc": "新建文章时复制这个模板。" }
+  ]
+}
