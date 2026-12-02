@@ -7,6 +7,13 @@
   },
   "posts": [
     {
+      "slug": "motion-showreel",
+      "title": "motion-showreel：用一句话做动画视频的 Skill",
+      "date": "2026-12-02",
+      "tags": ["AI 工具", "动画"],
+      "summary": "下载、安装与使用说明。原作者 ConardLi（garden-skills，MIT 许可），本站转载分享。"
+    },
+    {
       "slug": "how-to-add-content",
       "title": "如何往这个博客里添加内容",
       "date": "2026-12-01",
@@ -30,6 +37,7 @@
     { "name": "Squoosh", "url": "https://squoosh.app/", "category": "效率", "desc": "在浏览器里压缩图片，不上传服务器。" }
   ],
   "downloads": [
+    { "name": "motion-showreel 动画 Skill v0.2.1", "file": "files/motion-showreel-v0.2.1.zip", "size": "486 KB", "desc": "用代码做动画视频的 Skill，使用说明见同名文章。作者 ConardLi，出自 github.com/ConardLi/garden-skills，MIT 许可" },
     { "name": "Markdown 文章模板", "file": "files/post-template.md", "size": "1 KB", "desc": "新建文章时复制这个模板。" }
   ]
 }
