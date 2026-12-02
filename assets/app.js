@@ -83,6 +83,7 @@ const Blog = (() => {
     const list = cat === '全部' ? data.posts : data.posts.filter((p) => p.category === cat);
     $('#post-list').innerHTML = list.map((p, i) => `
       <a class="card${animate ? ' pop' : ''}" style="--i:${i}" href="post.html?p=${encodeURIComponent(p.slug)}">
+        ${p.cover ? `<div class="card__cover"><img src="${esc(p.cover)}" alt=""></div>` : ''}
         <span class="card__cat">${esc(p.category)}</span>
         <h3 class="card__title">${esc(p.title)}</h3>
         <p class="card__summary">${esc(p.summary)}</p>
@@ -148,6 +149,11 @@ const Blog = (() => {
     $('#post-title').textContent = p.title;
     splitChars($('#post-title'));
     $('#post-meta').innerHTML = `<span class="card__cat">${esc(p.category)}</span>${meta(p)}`;
+    if (p.cover) {
+      const fig = $('#post-cover');
+      fig.innerHTML = `<img src="${esc(p.cover)}" alt="${esc(p.title)} 封面">`;
+      fig.hidden = false;
+    }
     const res = await fetch(`posts/${encodeURIComponent(p.slug)}.md`, { cache: 'no-cache' });
     $('#post-body').innerHTML = res.ok ? marked.parse(await res.text()) : '<p>文章文件不存在：请检查 posts 文件夹里的文件名是否与 slug 一致。</p>';
     reveal([...$('#post-body').children], 0.06);

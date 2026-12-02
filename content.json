@@ -10,6 +10,7 @@
     {
       "slug": "ai-shortfilm-canvas",
       "category": "创作模板",
+      "cover": "assets/covers/ai-shortfilm-canvas.svg",
       "title": "AI 短片前期画布：开拍前把片子想清楚",
       "date": "2026-12-02",
       "tags": ["AI 短片", "分镜"],
@@ -18,6 +19,7 @@
     {
       "slug": "motion-showreel",
       "category": "Claude Skill",
+      "cover": "assets/covers/motion-showreel.svg",
       "title": "motion-showreel：用一句话做动画视频的 Skill",
       "date": "2026-12-02",
       "tags": ["动画", "视频"],

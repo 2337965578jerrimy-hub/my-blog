@@ -102,6 +102,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary-focus);
 .chip:active { transform: scale(0.95); }
 .chip[aria-selected="true"] { border: 2px solid var(--primary-focus); padding: 9px 17px; }
 .chip__count { margin-left: 6px; color: var(--ink-muted-48); }
+.card { overflow: hidden; }
+.card__cover { margin: -24px -24px 12px; aspect-ratio: 16 / 10; overflow: hidden; background: var(--parchment); }
+.card__cover img, .article__cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.card__cover img { transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.card:hover .card__cover img { transform: scale(1.04); }
+.article__cover { margin: -16px 0 56px; aspect-ratio: 16 / 10; border-radius: var(--radius-lg); overflow: hidden; background: var(--parchment); }
+.anim .article__cover { --d: .6s; }
 .card__cat { font-size: 12px; font-weight: 600; letter-spacing: -0.12px; color: var(--primary); }
 
 /* Downloads */
