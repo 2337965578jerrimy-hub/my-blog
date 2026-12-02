@@ -24,6 +24,18 @@
   ],
   "posts": [
     {
+      "slug": "character-sheet-prompt",
+      "category": "ai",
+      "cover": "assets/covers/character-sheet.jpg",
+      "title": "角色设定图提示词：填空生成器 + 完整模板",
+      "date": "2026-12-02",
+      "tags": [
+        "角色设定",
+        "提示词"
+      ],
+      "summary": "一张版式模版图，配上填空生成器和中英文完整提示词。文字描述新人物、或者用自己的照片，都能出一张三视图加细节特写的角色设定图。"
+    },
+    {
       "slug": "design-systems",
       "category": "tools",
       "cover": "assets/covers/design-systems.svg",
@@ -61,6 +73,24 @@
     }
   ],
   "downloads": [
+    {
+      "name": "角色设定图模版",
+      "category": "ai",
+      "post": "character-sheet-prompt",
+      "file": "files/character-sheet-template.jpg",
+      "saveAs": "角色设定图模版.jpg",
+      "size": "466 KB",
+      "desc": "生成时和提示词一起上传，只提供排版"
+    },
+    {
+      "name": "角色设定图提示词生成器",
+      "category": "ai",
+      "post": "character-sheet-prompt",
+      "file": "files/character-sheet-prompt.html",
+      "saveAs": "角色设定图提示词生成器.html",
+      "size": "32 KB",
+      "desc": "填空拿提示词，浏览器打开即可使用"
+    },
     {
       "name": "Apple 风格设计系统",
       "category": "tools",
