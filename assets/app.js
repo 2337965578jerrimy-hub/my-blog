@@ -90,7 +90,7 @@ const Blog = (() => {
   function card(p) {
     return `
       <a class="card" href="post.html?p=${encodeURIComponent(p.slug)}">
-        ${p.cover ? `<div class="card__cover"><img src="${esc(p.cover)}" alt=""></div>` : ''}
+        ${p.cover ? `<div class="card__cover"${p.cover.endsWith(".svg") ? ` data-svg="${esc(p.cover)}"` : ""}><img src="${esc(p.cover)}" alt=""></div>` : ''}
         <h3 class="card__title">${esc(p.title)}</h3>
         <p class="card__summary">${esc(p.summary)}</p>
         <div class="card__meta">${meta(p)}</div>
@@ -98,22 +98,76 @@ const Blog = (() => {
       </a>`;
   }
 
-  // One full-width tile per category, alternating parchment / white like Apple's product pages.
+  // A card that opens a tool directly instead of its write-up.
+  function shortcut(t) {
+    return `
+      <a class="card" href="${esc(t.href)}">
+        <div class="card__cover" data-svg="${esc(t.cover)}"><img src="${esc(t.cover)}" alt=""></div>
+        <h3 class="card__title">${esc(t.title)}</h3>
+        <p class="card__summary">${esc(t.summary)}</p>
+        <div class="card__meta">${(t.tags || []).map((x) => `<span class="card__tag">${esc(x)}</span>`).join('')}</div>
+        <span class="card__more link-more">直接打开使用</span>
+      </a>`;
+  }
+
+  // One shelf per category, like the Apple Store: a gradient label, then a row of cards that scrolls sideways.
   function renderSections(data) {
-    $('#content').innerHTML = data.categories.map((c, i) => {
+    $('#content').innerHTML = data.categories.map((c) => {
       const items = data.posts.filter((p) => p.category === c.id);
-      const body = items.length ? items.map(card).join('') : `
+      const tools = (data.shortcuts || []).filter((t) => t.category === c.id);
+      const body = items.length || tools.length ? `${tools.map(shortcut).join('')}${items.map(card).join('')}
+        <div class="card card--empty"><span class="card__title">更多内容</span><p class="card__summary">正在整理中，敬请期待。</p></div>` : `
         <div class="card card--empty"><span class="card__title">即将上线</span><p class="card__summary">这个分区正在整理中，敬请期待。</p></div>`;
       return `
-      <section class="tile tile--${i % 2 ? 'light' : 'parchment'} section" id="${esc(c.id)}">
+      <section class="shelf" id="${esc(c.id)}">
         <div class="wrap">
-          <p class="tagline section__count reveal">${items.length ? `${items.length} 项` : '整理中'}</p>
-          <h2 class="display-lg reveal">${esc(c.name)}</h2>
-          <p class="lead reveal">${esc(c.desc)}</p>
-          <div class="tile__body posts">${body}</div>
+          <h2 class="shelf__head"><span class="shelf__label">${esc(c.name)}</span> <span class="shelf__desc">${esc(c.desc)}</span></h2>
+        </div>
+        <div class="shelf__row">${body}</div>
+        <div class="wrap shelf__nav">
+          <button class="shelf__btn" type="button" aria-label="上一个" data-dir="-1"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M20.5 11.5 14 18l6.5 6.5"/></svg></button>
+          <button class="shelf__btn" type="button" aria-label="下一个" data-dir="1"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M15.5 11.5 22 18l-6.5 6.5"/></svg></button>
         </div>
       </section>`;
     }).join('');
+  }
+
+  function shelves() {
+    document.querySelectorAll('.shelf').forEach((s) => {
+      const row = s.querySelector('.shelf__row');
+      const [prev, next] = s.querySelectorAll('.shelf__btn');
+      s.querySelectorAll('.card').forEach((c, i) => c.style.setProperty('--i', i));
+      const update = () => {
+        const max = row.scrollWidth - row.clientWidth;
+        s.classList.toggle('shelf--fits', max < 4);
+        prev.disabled = row.scrollLeft < 4;
+        next.disabled = row.scrollLeft > max - 4;
+      };
+      s.querySelectorAll('.shelf__btn').forEach((b) => b.addEventListener('click', () => row.scrollBy({ left: b.dataset.dir * row.clientWidth * 0.8, behavior: 'smooth' })));
+      row.addEventListener('scroll', update, { passive: true });
+      addEventListener('resize', update);
+      update();
+      if (observer) observer.observe(s); else s.classList.add('in');
+    });
+  }
+
+  // Cards lean toward the pointer, with a soft highlight following it.
+  function tilt() {
+    if (calm || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    const root = document;
+    root.addEventListener('pointermove', (e) => {
+      const c = e.target.closest('.shelf .card:not(.card--empty)');
+      if (!c) return;
+      const r = c.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      c.style.transform = `perspective(900px) rotateX(${(0.5 - y) * 5}deg) rotateY(${(x - 0.5) * 6}deg) translateY(-4px)`;
+      c.style.setProperty('--mx', `${x * 100}%`);
+      c.style.setProperty('--my', `${y * 100}%`);
+    });
+    root.addEventListener('pointerout', (e) => {
+      const c = e.target.closest('.shelf .card');
+      if (c && !c.contains(e.relatedTarget)) c.style.transform = '';
+    });
   }
 
   function renderNav(data, prefix = '') {
@@ -123,20 +177,51 @@ const Blog = (() => {
   }
 
   function renderDownloads(data) {
-    $('#download-list').innerHTML = data.categories.map((cat) => {
-      const items = data.downloads.filter((d) => d.category === cat.id);
-      if (!items.length) return '';
-      return `<div class="dl-group"><h3 class="dl-group__title">${esc(cat.name)}</h3>${items.map((d) => {
-        const ext = d.file.split('.').pop().toUpperCase().slice(0, 4);
-        const guide = d.post ? ` · <a href="post.html?p=${encodeURIComponent(d.post)}">使用说明</a>` : '';
-        return `
-        <div class="download">
-          <span class="download__icon">${esc(ext)}</span>
-          <div class="download__body"><div class="download__name">${esc(d.name)}</div><div class="download__desc">${esc(d.desc)} · ${esc(d.size)}${guide}</div></div>
-          <a class="btn btn--primary" href="${esc(d.file)}" download="${esc(d.saveAs || '')}">下载</a>
-        </div>`;
-      }).join('')}</div>`;
-    }).join('');
+    $('#download-list').innerHTML = data.categories.flatMap((cat, ci) => data.downloads.filter((d) => d.category === cat.id).map((d) => {
+      const ext = d.file.split('.').pop().toLowerCase();
+      const post = data.posts.find((p) => p.slug === d.post);
+      const still = /^(jpe?g|png|webp)$/.test(ext);
+      const cover = d.cover || (still ? d.file : post && post.cover);
+      const guide = d.post ? `<a href="post.html?p=${encodeURIComponent(d.post)}">使用说明</a>` : '';
+      return `
+      <div class="card dl-card">
+        <div class="card__cover${still ? ' card__cover--pan' : ''}"${cover && cover.endsWith('.svg') ? ` data-svg="${esc(cover)}"` : ''}>${cover ? `<img src="${esc(cover)}" alt="" loading="lazy">` : ''}</div>
+        <div class="dl-card__tags"><span class="card__cat dl-card__cat dl-card__cat--${ci % 3}">${esc(cat.name)}</span><span class="dl-card__type dl-card__type--${esc(ext.slice(0, 4))}">${esc(ext.toUpperCase().slice(0, 4))}</span></div>
+        <h3 class="card__title">${esc(d.name)}</h3>
+        <div class="dl-card__foot"><a class="btn btn--primary dl-card__btn" href="${esc(d.file)}" download="${esc(d.saveAs || '')}">下载</a>${guide}</div>
+      </div>`;
+    })).join('');
+  }
+
+  // Animated covers sit still on a finished frame and play only while the pointer is on the card.
+  function hoverCovers() {
+    document.querySelectorAll('[data-svg]').forEach(async (box) => {
+      const text = await (await fetch(box.dataset.svg)).text();
+      box.innerHTML = text;
+      const svg = box.querySelector('svg');
+      svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+      const still = 0.85 * Math.max(...[...text.matchAll(/dur="([\d.]+)s"/g)].map((m) => +m[1]));
+      const rest = () => { svg.pauseAnimations(); svg.setCurrentTime(still); };
+      rest();
+      if (calm) return;
+      const card = box.closest('.card');
+      card.addEventListener('mouseenter', () => { svg.setCurrentTime(0); svg.unpauseAnimations(); });
+      card.addEventListener('mouseleave', rest);
+    });
+  }
+
+  // The top bar's link for the section in view takes that section's colours.
+  function navSpy() {
+    const links = [...document.querySelectorAll('.subnav__links a:not(.btn)')];
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      const hit = links.filter((a) => a.hash === `#${e.target.id}`);
+      if (e.isIntersecting) {
+        links.forEach((a) => a.removeAttribute('aria-current'));
+        const g = getComputedStyle(e.target.querySelector('.shelf__label')).getPropertyValue('--g');
+        hit.forEach((a) => { a.setAttribute('aria-current', 'true'); a.style.setProperty('--g', g); });
+      } else hit.forEach((a) => a.removeAttribute('aria-current'));
+    }), { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('.shelf').forEach((s) => io.observe(s));
   }
 
   async function home() {
@@ -146,10 +231,11 @@ const Blog = (() => {
     document.querySelectorAll('#hero-stats b').forEach((b) => countUp(b, +b.dataset.n));
     renderNav(data);
     renderSections(data);
-    document.querySelectorAll('.section').forEach((sec) => reveal([...sec.querySelectorAll('.card')]));
     renderDownloads(data);
-    reveal([...document.querySelectorAll('.dl-group__title, .download')], 0.08);
-    reveal([...document.querySelectorAll('.tile .reveal')], 0.12);
+    hoverCovers();
+    shelves();
+    tilt();
+    navSpy();
     heroParallax();
   }
 
@@ -246,6 +332,12 @@ const Blog = (() => {
     pager.innerHTML = link(prev, '‹ 上一篇', 'pager__link--prev') + link(next, '下一篇 ›', 'pager__link--next');
     pager.hidden = false;
   }
+
+  // Top bar turns frosted once the page scrolls, on every page.
+  const bar = $('.subnav');
+  const stick = () => bar.classList.toggle('is-stuck', scrollY > 8);
+  addEventListener('scroll', stick, { passive: true });
+  stick();
 
   // Download buttons confirm the click, on every page.
   document.addEventListener('click', (e) => {

@@ -20,22 +20,14 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="assets/style.css?v=20261202-10">
+  <link rel="stylesheet" href="assets/style.css?v=20261202-24">
 </head>
 <body>
-  <nav class="gnav">
-    <div class="wrap">
-      <a class="gnav__brand" href="./"><img src="assets/brand/logo-mark.svg" alt=""><span data-site="name">Jerrimy工具站</span></a>
-      <span class="nav-cats" data-nav></span>
-      <a href="#downloads">下载</a>
-    </div>
-  </nav>
   <nav class="subnav">
     <div class="wrap">
-      <a class="subnav__title" href="./"><img src="assets/brand/logo-mark.svg" alt=""><span data-site="name">Jerrimy工具站</span></a>
+      <a class="subnav__title" href="./">Jerrimy工具站</a>
       <span class="subnav__links">
         <span class="nav-cats" data-nav></span>
-        <a href="#downloads">下载</a>
         <a class="btn btn--primary" href="#downloads">免费下载</a>
       </span>
     </div>
@@ -44,12 +36,12 @@
   <header class="tile tile--light hero">
     <div class="wrap">
       <div class="brand" role="img" aria-label="Jerrimy">
-        <img class="brand__mark" src="assets/brand/logo-mark.svg" alt="">
-        <svg class="brand__word" viewBox="-30 20 712 260" aria-hidden="true">
+        <svg class="brand__word" viewBox="-36 8 766 262" aria-hidden="true">
           <defs>
-            <linearGradient id="wm-grad" x1="-20" y1="0" x2="660" y2="0" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stop-color="#0a84ff"/>
-              <stop offset="1" stop-color="#bf5af2"/>
+            <linearGradient id="wm-grad" x1="-20" y1="0" x2="700" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#2997ff"/>
+              <stop offset=".55" stop-color="#8e5cf7"/>
+              <stop offset="1" stop-color="#ff5fa2"/>
             </linearGradient>
           </defs>
           <g fill="none" stroke="url(#wm-grad)" stroke-width="28" stroke-linecap="round" stroke-linejoin="round">
@@ -61,7 +53,8 @@
             <path style="--i:5" pathLength="1" d="M414 106 V202 M414 142 C414 118 428 104 450 104 C472 104 484 118 484 142 V202 M484 142 C484 118 498 104 520 104 C542 104 554 118 554 142 V202"/>
             <path style="--i:6" pathLength="1" d="M590 106 L630 198 M670 106 L622 220 C612 244 600 254 578 254"/>
           </g>
-          <circle class="brand__dot" cx="374" cy="58" r="17" fill="url(#wm-grad)"/>
+          <path class="brand__dot" d="M374 10 C381.2 42.8 381.2 42.8 414 50 C381.2 57.2 381.2 57.2 374 90 C366.8 57.2 366.8 57.2 334 50 C366.8 42.8 366.8 42.8 374 10Z" fill="url(#wm-grad)"/>
+          <path class="brand__dot brand__dot--2" d="M706 50 C709.6 66.4 709.6 66.4 726 70 C709.6 73.6 709.6 73.6 706 90 C702.4 73.6 702.4 73.6 686 70 C702.4 66.4 702.4 66.4 706 50Z" fill="url(#wm-grad)"/>
         </svg>
       </div>
       <p class="tagline intro-item">Skill · 工具 · AI 创作</p>
@@ -77,11 +70,14 @@
 
   <div id="content"></div>
 
-  <section class="tile tile--dark" id="downloads">
+  <section class="shelf shelf--dl" id="downloads">
     <div class="wrap">
-      <h2 class="display-lg reveal">拿走即用。</h2>
-      <p class="lead reveal">按分区整理，点击即可下载。</p>
-      <div class="tile__body downloads" id="download-list"></div>
+      <h2 class="shelf__head"><span class="shelf__label">下载</span> <span class="shelf__desc">拿走即用，点击即可下载。</span></h2>
+    </div>
+    <div class="shelf__row" id="download-list"></div>
+    <div class="wrap shelf__nav">
+      <button class="shelf__btn" type="button" aria-label="上一个" data-dir="-1"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M20.5 11.5 14 18l6.5 6.5"/></svg></button>
+      <button class="shelf__btn" type="button" aria-label="下一个" data-dir="1"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M15.5 11.5 22 18l-6.5 6.5"/></svg></button>
     </div>
   </section>
 
@@ -95,7 +91,7 @@
     </div>
   </footer>
 
-  <script src="assets/app.js?v=20261202-10"></script>
+  <script src="assets/app.js?v=20261202-24"></script>
   <script>Blog.home();</script>
 </body>
 </html>

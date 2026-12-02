@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 640 360" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+<rect width="640" height="360" fill="#1c1c1e"/>
+<rect x="24" y="22" width="592" height="196" rx="12" fill="#272729"/>
+<text x="44" y="52" fill="#fff" font-size="18" font-weight="600">motion-showreel</text>
+<text x="44" y="74" fill="#98989d" font-size="12">一句话 → 动画视频</text>
+<path id="dlms-curve" d="M80 190 C 220 190, 240 100, 380 100 S 500 140, 560 140" fill="none" stroke="#48484a" stroke-width="2" stroke-dasharray="3 7" stroke-linecap="round"/>
+<circle r="14" fill="#2997ff"><animateMotion dur="4s" repeatCount="indefinite" calcMode="spline" keyPoints="0;1;1" keyTimes="0;.6;1" keySplines=".3 0 .15 1;0 0 1 1"><mpath href="#dlms-curve" xlink:href="#dlms-curve"/></animateMotion><animate attributeName="fill" dur="4s" repeatCount="indefinite" values="#2997ff;#bf5af2;#ff375f;#2997ff" keyTimes="0;.5;.8;1"/></circle>
+<g transform="translate(560 180)"><rect x="-14" y="-14" width="28" height="28" rx="7" fill="none" stroke="#fff" stroke-width="2.5"><animateTransform attributeName="transform" type="rotate" dur="4s" repeatCount="indefinite" values="0;0;90;90" keyTimes="0;.6;.75;1"/></rect></g>
+<rect x="24" y="234" width="592" height="104" rx="12" fill="#272729"/>
+<text x="40" y="262" fill="#98989d" font-size="11">位置</text>
+<rect x="84" y="257" width="420" height="2" fill="#3a3a3c"/>
+<rect x="79" y="253" width="10" height="10" fill="#2997ff" transform="rotate(45 84 258)"/>
+<rect x="331.0" y="253" width="10" height="10" fill="#2997ff" transform="rotate(45 336.0 258)"/>
+<text x="40" y="288" fill="#98989d" font-size="11">颜色</text>
+<rect x="84" y="283" width="420" height="2" fill="#3a3a3c"/>
+<rect x="79" y="279" width="10" height="10" fill="#bf5af2" transform="rotate(45 84 284)"/>
+<rect x="289.0" y="279" width="10" height="10" fill="#bf5af2" transform="rotate(45 294.0 284)"/>
+<rect x="415.0" y="279" width="10" height="10" fill="#bf5af2" transform="rotate(45 420.0 284)"/>
+<text x="40" y="314" fill="#98989d" font-size="11">旋转</text>
+<rect x="84" y="309" width="420" height="2" fill="#3a3a3c"/>
+<rect x="331.0" y="305" width="10" height="10" fill="#ffffff" transform="rotate(45 336.0 310)"/>
+<rect x="394.0" y="305" width="10" height="10" fill="#ffffff" transform="rotate(45 399.0 310)"/>
+<rect x="83" y="244" width="2" height="84" fill="#ff9f0a"><animate attributeName="x" dur="4s" repeatCount="indefinite" values="83;503" keyTimes="0;1"/></rect>
+<text x="520" y="268" fill="#98989d" font-size="11">渲染 MP4</text><rect x="520" y="280" width="80" height="6" rx="3" fill="#3a3a3c"/>
+<rect x="520" y="280" height="6" rx="3" fill="#30d158"><animate attributeName="width" dur="4s" repeatCount="indefinite" values="0;80;80" keyTimes="0.000;0.900;1.000"/></rect>
+</svg>

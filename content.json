@@ -72,6 +72,16 @@
       "summary": "下载、安装与使用说明。原作者 ConardLi（garden-skills，MIT 许可），本站转载分享。"
     }
   ],
+  "shortcuts": [
+    {
+      "category": "tools",
+      "title": "角色设定图提示词生成器",
+      "summary": "填空就能拿到完整的角色设定图提示词，中英文都有，浏览器里直接用。",
+      "href": "files/character-sheet-prompt.html",
+      "cover": "assets/covers/dl-prompt-generator.svg",
+      "tags": ["在线工具", "角色设定"]
+    }
+  ],
   "downloads": [
     {
       "name": "角色设定图模版",
@@ -87,6 +97,7 @@
       "category": "ai",
       "post": "character-sheet-prompt",
       "file": "files/character-sheet-prompt.html",
+      "cover": "assets/covers/dl-prompt-generator.svg",
       "saveAs": "角色设定图提示词生成器.html",
       "size": "32 KB",
       "desc": "填空拿提示词，浏览器打开即可使用"
@@ -96,6 +107,7 @@
       "category": "tools",
       "post": "design-systems",
       "file": "files/apple-style-design-system.zip",
+      "cover": "assets/covers/dl-apple-ds.svg",
       "size": "26 KB",
       "desc": "DESIGN.md + tokens + 组件样式 + 示例页。DESIGN.md 出自 VoltAgent/awesome-design-md，MIT 许可"
     },
@@ -104,6 +116,7 @@
       "category": "tools",
       "post": "design-systems",
       "file": "files/claude-style-design-system.zip",
+      "cover": "assets/covers/dl-claude-ds.svg",
       "size": "26 KB",
       "desc": "DESIGN.md + tokens + 组件样式 + 示例页。DESIGN.md 出自 VoltAgent/awesome-design-md，MIT 许可"
     },
@@ -112,6 +125,7 @@
       "category": "ai",
       "post": "ai-shortfilm-canvas",
       "file": "files/ai-shortfilm-canvas.html",
+      "cover": "assets/covers/dl-shortfilm-canvas.svg",
       "saveAs": "AI短片前期画布.html",
       "size": "15 KB",
       "desc": "用浏览器打开即可使用的前期策划画布"
@@ -121,6 +135,7 @@
       "category": "skill",
       "post": "motion-showreel",
       "file": "files/motion-showreel-v0.2.1.zip",
+      "cover": "assets/covers/dl-motion-showreel.svg",
       "size": "486 KB",
       "desc": "用代码做动画视频的 Skill。作者 ConardLi，出自 github.com/ConardLi/garden-skills，MIT 许可"
     }
