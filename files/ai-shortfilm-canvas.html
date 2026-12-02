@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 短片前期画布</title>
+<style>
+:root{
+  --bg:#ecebe8; --dot:#d4d2cc; --card:#fff; --ink:#24272b; --sub:#7a7d82; --line:#e3e1dc;
+  --accent:#d9534f; --accent2:#2f6fdf; --soft:#f6f5f2;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:10px 18px;background:#fff;border-bottom:1px solid var(--line)}
+header .dot{width:14px;height:14px;border-radius:3px;background:var(--accent)}
+header h1{margin:0;font:600 20px/1.2 "Songti SC","STSong",serif;flex:1;outline:none}
+header button,.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+header button:hover,.btn:hover{background:var(--soft)}
+.board{min-height:calc(100% - 56px);padding:28px 24px 60px;overflow-x:auto;
+  background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:18px 18px}
+.zone{margin-bottom:34px}
+.zone>h2{margin:0 0 4px;font:600 13px/1 -apple-system,sans-serif;letter-spacing:.08em;color:var(--sub)}
+.zone>p.hint{margin:0 0 12px;font-size:13px;color:var(--sub)}
+.row{display:flex;gap:22px;align-items:flex-start}
+.col{flex:0 0 340px;background:var(--card);border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.06);padding:0 8px 8px}
+.col.wide{flex-basis:420px}
+.col-head{text-align:center;padding:18px 10px 10px}
+.col-head h3{margin:0;font:700 17px/1.3 "Songti SC","STSong",serif;letter-spacing:.04em;outline:none}
+.col-head .n{font-size:12px;color:var(--sub)}
+.card{position:relative;background:#fff;border:1px solid var(--line);border-radius:3px;margin:8px 0;padding:14px 16px}
+.card .tag{font-weight:700;font-size:14px;margin-bottom:6px}
+.card .body{outline:none;white-space:pre-wrap;min-height:1.6em}
+.card .body:empty:before{content:attr(data-ph);color:#b3b5b9}
+.card.title .body{font-weight:600}
+.card .del{position:absolute;top:4px;right:6px;border:0;background:none;color:#c2c4c8;cursor:pointer;font-size:15px;display:none}
+.card:hover .del{display:block}
+.img{position:relative;border:1px dashed #cfcdc7;border-radius:3px;margin:8px 0;aspect-ratio:16/9;background:var(--soft);display:flex;align-items:center;justify-content:center;color:#9a9ca0;font-size:13px;cursor:pointer;overflow:hidden;text-align:center;padding:10px}
+.img.sheet{aspect-ratio:16/10}
+.img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.img .del{position:absolute;top:4px;right:6px;z-index:2;border:0;background:rgba(255,255,255,.85);border-radius:4px;color:#888;cursor:pointer;display:none}
+.img:hover .del{display:block}
+.adders{display:flex;gap:6px;flex-wrap:wrap;padding:4px 0 2px}
+.adders button{font-size:12px;padding:3px 8px;border-style:dashed;color:var(--sub)}
+.add-col{flex:0 0 160px;align-self:stretch;min-height:120px;border:2px dashed #cbc9c3;border-radius:6px;background:transparent;color:var(--sub);font:inherit;cursor:pointer}
+.add-col:hover{background:rgba(255,255,255,.5)}
+.guide{max-width:1100px;background:#fffbe8;border:1px solid #efe3a8;border-radius:6px;padding:14px 18px;margin-bottom:30px;font-size:14px}
+.guide summary{cursor:pointer;font-weight:600}
+.guide ol{margin:8px 0 0;padding-left:20px}
+.copy{float:right;font-size:12px;color:var(--accent2);cursor:pointer;border:0;background:none}
+@media print{header{display:none}.board{background:none}}
+</style>
+</head>
+<body>
+<header>
+  <span class="dot"></span>
+  <h1 id="title" contenteditable="true">片名：在这里写</h1>
+  <button id="exportBtn">导出备份</button>
+  <button id="importBtn">导入备份</button>
+  <button id="resetBtn">恢复空白模板</button>
+  <input id="importFile" type="file" accept=".json" hidden>
+  <input id="imgFile" type="file" accept="image/*" hidden>
+</header>
+<div class="board" id="board"></div>
+
+<script>
+/* ---------- 模板结构（参照 Milanote “The Turkey Job” 看板整理成中文） ---------- */
+const LOOK = '景别：\n角度：\n焦段：（如 16–24mm 广角 / 50mm / 85mm 特写）\n运镜：（固定 / 推 / 拉 / 摇 / 跟）\n光线：（如 暖黄钨丝灯顶光、窗边侧光、霓虹逆光）\n色调：（如 暖黄 + 低饱和蓝绿）\n摄影机/镜头/画幅：（如 ARRI Alexa Mini LF + Panavision，2.39 宽银幕）\n质感：（如 柔和胶片颗粒）';
+const T = {
+  title: '片名：在这里写',
+  zones: [
+    { key:'info', name:'项目信息', hint:'一句话说清楚这部片子；“统一画风”这段会复制到每张分镜卡里，保证每个镜头风格一致。', cols:[
+      { title:'片子概况', cards:[
+        {t:'card', tag:'📌 一句话故事', ph:'谁，在哪，想干什么，遇到什么阻碍，结果如何。'},
+        {t:'card', tag:'⏱ 时长 / 画幅', ph:'例：45 秒，横屏 2.39:1'},
+        {t:'card', tag:'🎭 类型 / 语气', ph:'例：喜剧、小抢劫片；自信、调皮、写实，不要土味。'},
+      ]},
+      { title:'统一画风（LOOK）', cards:[
+        {t:'card', tag:'🎨 全片统一画风', ph:'例：复古超市质感，暖黄钨丝灯顶光，低饱和蓝绿，木质招牌，ARRI Alexa Mini LF + Panavision 镜头，2.39 宽银幕，柔和胶片颗粒。', copy:true},
+        {t:'card', tag:'🚫 禁止', ph:'例：塑料感皮肤、过度磨皮、对称死板构图、霓虹紫蓝渐变……'},
+      ]},
+    ]},
+    { key:'loc', name:'场景库', hint:'每个场景一列：先写场景名和它在哪一段用，下面放 2–4 张统一风格的参考图（AI 生成或实拍）。点灰色方框可以放图。', cols:[
+      { title:'场景 1', cards:[{t:'title', ph:'场景名（用在第几段）'},{t:'img'},{t:'img'},{t:'title', ph:'场景名（用在第几段）'},{t:'img'}]},
+      { title:'场景 2', cards:[{t:'title', ph:'场景名（用在第几段）'},{t:'img'},{t:'img'}]},
+      { title:'场景 3', cards:[{t:'title', ph:'场景名（用在第几段）'},{t:'img'},{t:'img'}]},
+    ]},
+    { key:'char', name:'角色设定卡', hint:'每个角色一张设定图：正面 / 侧面 / 背面全身 + 表情特写 + 服装面料和配饰细节，底下写名字和身份。所有镜头都用这张图做参考，人物才不会变脸。', cols:[
+      { title:'角色 A', cards:[{t:'sheet'},{t:'card', tag:'身份 / 性格', ph:'例：退休老太，排队永远第一。'},{t:'card', tag:'外貌 / 服装', ph:'例：紫色绗缝外套、雨帽、格子购物车。'},{t:'card', tag:'口音 / 说话方式', ph:''}]},
+      { title:'角色 B', cards:[{t:'sheet'},{t:'card', tag:'身份 / 性格', ph:''},{t:'card', tag:'外貌 / 服装', ph:''},{t:'card', tag:'口音 / 说话方式', ph:''}]},
+      { title:'角色 C', cards:[{t:'sheet'},{t:'card', tag:'身份 / 性格', ph:''},{t:'card', tag:'外貌 / 服装', ph:''},{t:'card', tag:'口音 / 说话方式', ph:''}]},
+    ]},
+    { key:'shot', name:'分镜卡', hint:'每段一列，标题写「序号 · 段落名 · 起止时间」。参考图可以放 ShotDeck 之类的电影截图。最后一栏把前面几栏合成一段，直接复制去 AI 工具里生成。', cols:[1,2,3,4].map(i=>({ title:`${i}. 段落名 · 0:00–0:00`, wide:true, cards:[
+      {t:'img', ph:'参考截图（电影 / ShotDeck）'},
+      {t:'card', tag:'🎬 画面', ph:'从什么开始，谁入画，做了什么，画面里还看得到什么。'},
+      {t:'card', tag:'💬 台词', ph:'角色（语气）：“台词”'},
+      {t:'card', tag:'🎙 旁白', ph:'没有就写“无”。'},
+      {t:'card', tag:'🎨 画面与机位', ph:LOOK},
+      {t:'card', tag:'📎 参考', ph:'例：《七宝奇谋》围圈镜头、《小鬼当家》超市戏。'},
+      {t:'card', tag:'🤖 AI 生成提示词', ph:'= 画面 + 画面与机位 + 统一画风，合成一段，复制去生成。', copy:true},
+    ]}))},
+    { key:'music', name:'音乐方向', hint:'写清楚要什么感觉、在哪一句进、在哪一句停，再放几首参考曲。', cols:[
+      { title:'音乐', cards:[
+        {t:'card', tag:'🎵 方向', ph:'例：鬼鬼祟祟的抢劫节奏 + 雪橇铃；“计划是这样的”之后切镜进音乐，“我的天！”硬停，“干得漂亮”再进。'},
+        {t:'card', tag:'参考曲 1', ph:'歌名 / 链接'},
+        {t:'card', tag:'参考曲 2', ph:'歌名 / 链接'},
+        {t:'card', tag:'参考曲 3', ph:'歌名 / 链接'},
+      ]},
+    ]},
+  ]
+};
+
+/* ---------- 存储 ---------- */
+const KEY = 'ai-shortfilm-board-v1';
+let S;
+try { S = JSON.parse(localStorage.getItem(KEY)) } catch(e) {}
+if (!S) S = JSON.parse(JSON.stringify(T));
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)) } catch(e) { alert('浏览器存储满了（图片太多）。请先点「导出备份」保存，再删掉几张大图。') } }
+
+/* ---------- 渲染 ---------- */
+const board = document.getElementById('board');
+const titleEl = document.getElementById('title');
+let pendingImg = null;
+
+function el(tag, cls, html){ const e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e }
+
+function render(){
+  titleEl.textContent = S.title;
+  board.innerHTML = '';
+  const g = el('details','guide');
+  g.innerHTML = `<summary>怎么用这张画布（点开）</summary><ol>
+    <li>所有文字都可以直接点进去改，自动保存在这台电脑的浏览器里。</li>
+    <li>灰色虚线框点一下可以放图片；鼠标移上去右上角 × 可以删。</li>
+    <li>每列底下的按钮可以加文字卡 / 图片；每排最后的大虚线框可以加一整列。</li>
+    <li>做法顺序：项目信息 → 统一画风 → 场景库 → 角色设定卡 → 分镜卡 → 音乐。</li>
+    <li>换电脑或清浏览器前，记得点右上角「导出备份」，得到一个 .json 文件；以后「导入备份」就能恢复。</li></ol>`;
+  board.appendChild(g);
+  S.zones.forEach((z, zi)=>{
+    const zone = el('section','zone');
+    zone.appendChild(el('h2',null,z.name));
+    zone.appendChild(el('p','hint',z.hint));
+    const row = el('div','row');
+    z.cols.forEach((c, ci)=>row.appendChild(renderCol(zi, ci, c)));
+    const add = el('button','add-col','＋ 加一列');
+    add.onclick = ()=>{ const base = T.zones.find(t=>t.key===z.key).cols[0]; const copy = JSON.parse(JSON.stringify(base)); copy.cards.forEach(k=>{delete k.v; delete k.src}); copy.title = base.title.replace(/1|A/, String(z.cols.length+1)); z.cols.push(copy); save(); render(); };
+    row.appendChild(add);
+    zone.appendChild(row);
+    board.appendChild(zone);
+  });
+}
+
+function renderCol(zi, ci, c){
+  const col = el('div','col'+(c.wide?' wide':''));
+  const head = el('div','col-head');
+  const h = el('h3'); h.contentEditable = true; h.textContent = c.title;
+  h.oninput = ()=>{ c.title = h.textContent; save(); };
+  head.appendChild(h);
+  head.appendChild(el('div','n', c.cards.length + ' 张卡片'));
+  col.appendChild(head);
+  c.cards.forEach((k, ki)=>col.appendChild(renderCard(c, k, ki)));
+  const ad = el('div','adders');
+  [['＋ 文字卡',{t:'card',tag:'',ph:'写点什么'}],['＋ 标题卡',{t:'title',ph:'标题'}],['＋ 图片',{t:'img'}]].forEach(([lab,proto])=>{
+    const b = el('button','btn',lab); b.onclick = ()=>{ c.cards.push(JSON.parse(JSON.stringify(proto))); save(); render(); }; ad.appendChild(b);
+  });
+  const dc = el('button','btn','删除这列'); dc.onclick = ()=>{ if(confirm('删除这一整列？')){ S.zones[zi].cols.splice(ci,1); save(); render(); } }; ad.appendChild(dc);
+  col.appendChild(ad);
+  return col;
+}
+
+function renderCard(c, k, ki){
+  const del = ()=>{ c.cards.splice(ki,1); save(); render(); };
+  if (k.t==='img' || k.t==='sheet'){
+    const box = el('div','img'+(k.t==='sheet'?' sheet':''));
+    if (k.src){ const im = el('img'); im.src = k.src; box.appendChild(im); }
+    else box.textContent = k.ph || (k.t==='sheet' ? '点这里放角色设定图（三视图 + 表情 + 服装细节）' : '点这里放参考图');
+    box.onclick = e=>{ if(e.target.classList.contains('del')) return; pendingImg = k; document.getElementById('imgFile').click(); };
+    const x = el('button','del','×'); x.onclick = e=>{ e.stopPropagation(); if(k.src){ delete k.src; save(); render(); } else del(); };
+    box.appendChild(x);
+    return box;
+  }
+  const card = el('div','card'+(k.t==='title'?' title':''));
+  if (k.tag!==undefined && k.t!=='title'){
+    const tg = el('div','tag'); tg.contentEditable = true; tg.textContent = k.tag || '标题';
+    tg.oninput = ()=>{ k.tag = tg.textContent; save(); };
+    card.appendChild(tg);
+  }
+  if (k.copy){
+    const cp = el('button','copy','复制'); cp.onclick = ()=>{ navigator.clipboard && navigator.clipboard.writeText(body.innerText); cp.textContent='已复制'; setTimeout(()=>cp.textContent='复制',1200); };
+    card.appendChild(cp);
+  }
+  const body = el('div','body'); body.contentEditable = true; body.dataset.ph = k.ph || '';
+  body.innerText = k.v || '';
+  body.oninput = ()=>{ k.v = body.innerText.replace(/\n$/,''); save(); };
+  card.appendChild(body);
+  const x = el('button','del','×'); x.title='删除这张卡'; x.onclick = del; card.appendChild(x);
+  return card;
+}
+
+/* ---------- 图片 ---------- */
+document.getElementById('imgFile').onchange = e=>{
+  const f = e.target.files[0]; e.target.value=''; if(!f || !pendingImg) return;
+  const img = new Image(); const url = URL.createObjectURL(f);
+  img.onload = ()=>{ // 压缩到最长边 1400，避免撑爆浏览器存储
+    const s = Math.min(1, 1400/Math.max(img.width,img.height));
+    const cv = document.createElement('canvas'); cv.width = img.width*s; cv.height = img.height*s;
+    cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+    pendingImg.src = cv.toDataURL('image/jpeg',0.85); URL.revokeObjectURL(url); save(); render();
+  };
+  img.src = url;
+};
+
+/* ---------- 顶栏 ---------- */
+titleEl.oninput = ()=>{ S.title = titleEl.textContent; save(); };
+document.getElementById('exportBtn').onclick = ()=>{
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));
+  a.download = (S.title||'画布').replace(/[\\/:*?"<>|]/g,'_') + '_备份.json'; a.click();
+};
+document.getElementById('importBtn').onclick = ()=>document.getElementById('importFile').click();
+document.getElementById('importFile').onchange = e=>{
+  const f = e.target.files[0]; e.target.value=''; if(!f) return;
+  f.text().then(t=>{ try{ S = JSON.parse(t); save(); render(); } catch(err){ alert('这个文件不是画布备份。') } });
+};
+document.getElementById('resetBtn').onclick = ()=>{ if(confirm('清空所有内容，恢复成空白模板？建议先导出备份。')){ S = JSON.parse(JSON.stringify(T)); save(); render(); } };
+
+render();
+</script>
+</body>
+</html>

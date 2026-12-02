@@ -7,6 +7,13 @@
   },
   "posts": [
     {
+      "slug": "ai-shortfilm-canvas",
+      "title": "AI 短片前期画布：开拍前把片子想清楚",
+      "date": "2026-12-02",
+      "tags": ["AI 工具", "短片"],
+      "summary": "一张网页画布，整理故事、画风、场景、角色、分镜和音乐，让每个 AI 镜头风格一致。附下载、使用说明和 ShotDeck 参考库。"
+    },
+    {
       "slug": "motion-showreel",
       "title": "motion-showreel：用一句话做动画视频的 Skill",
       "date": "2026-12-02",
@@ -37,6 +44,7 @@
     { "name": "Squoosh", "url": "https://squoosh.app/", "category": "效率", "desc": "在浏览器里压缩图片，不上传服务器。" }
   ],
   "downloads": [
+    { "name": "AI 短片前期画布", "file": "files/ai-shortfilm-canvas.html", "saveAs": "AI短片前期画布.html", "size": "15 KB", "desc": "用浏览器打开即可使用的前期策划画布，使用说明见同名文章" },
     { "name": "motion-showreel 动画 Skill v0.2.1", "file": "files/motion-showreel-v0.2.1.zip", "size": "486 KB", "desc": "用代码做动画视频的 Skill，使用说明见同名文章。作者 ConardLi，出自 github.com/ConardLi/garden-skills，MIT 许可" },
     { "name": "Markdown 文章模板", "file": "files/post-template.md", "size": "1 KB", "desc": "新建文章时复制这个模板。" }
   ]

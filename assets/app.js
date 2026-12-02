@@ -48,7 +48,7 @@ const Blog = (() => {
       <div class="download">
         <span class="download__icon">${esc(ext)}</span>
         <div class="download__body"><div class="download__name">${esc(d.name)}</div><div class="download__desc">${esc(d.desc)} · ${esc(d.size)}</div></div>
-        <a class="btn btn--primary" href="${esc(d.file)}" download>下载</a>
+        <a class="btn btn--primary" href="${esc(d.file)}" download="${esc(d.saveAs || '')}">下载</a>
       </div>`;
     }).join('') : '<p class="empty">暂无文件。</p>';
   }
