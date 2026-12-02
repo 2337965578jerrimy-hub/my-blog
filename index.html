@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Jerrimy工具站</title>
-  <meta name="description" content="收集有用的东西：笔记、工具和可以直接拿走的文件。">
+  <meta name="description" content="AI 创作用得上的工具和模板，拿走即用。">
+  <script>document.documentElement.classList.add('anim'); setTimeout(() => { if (!window.Blog) document.documentElement.classList.remove('anim'); }, 3000);</script>
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
   <nav class="gnav">
     <div class="wrap">
       <a class="gnav__brand" href="./" data-site="name">Jerrimy工具站</a>
-      <a href="#posts">文章</a>
-      <a href="#resources">资源</a>
+      <a href="#posts">内容</a>
       <a href="#downloads">下载</a>
     </div>
   </nav>
@@ -20,52 +20,39 @@
     <div class="wrap">
       <span class="subnav__title" data-site="name">Jerrimy工具站</span>
       <span class="subnav__links">
-        <a href="#posts">文章</a>
-        <a href="#resources">资源</a>
+        <a href="#posts">内容</a>
         <a href="#downloads">下载</a>
-        <a class="btn btn--primary" href="#posts">开始阅读</a>
+        <a class="btn btn--primary" href="#downloads">免费下载</a>
       </span>
     </div>
   </nav>
 
   <header class="tile tile--light hero">
     <div class="wrap">
-      <p class="tagline">笔记 · 工具 · 下载</p>
-      <h1 class="hero-display" data-site="tagline">收集有用的东西。</h1>
-      <p class="lead" data-site="intro"></p>
-      <div class="tile__ctas">
-        <a class="btn btn--primary" href="#posts">阅读文章</a>
-        <a class="btn btn--secondary" href="#resources">浏览资源</a>
+      <p class="tagline intro-item">Skill · 模板 · 下载</p>
+      <h1 class="hero-display" id="hero-title" data-site="tagline">收集有用的东西。</h1>
+      <p class="lead intro-item" data-site="intro"></p>
+      <div class="tile__ctas intro-item">
+        <a class="btn btn--primary" href="#posts">浏览内容</a>
+        <a class="btn btn--secondary" href="#downloads">直接下载</a>
       </div>
-      <div class="hero__stats">
-        <span><b id="count-posts">0</b>篇文章</span>
-        <span><b id="count-resources">0</b>个资源</span>
-        <span><b id="count-downloads">0</b>份下载</span>
-      </div>
+      <div class="hero__stats intro-item" id="hero-stats"></div>
     </div>
   </header>
 
   <section class="tile tile--parchment" id="posts">
     <div class="wrap">
-      <h2 class="display-lg">文章与笔记</h2>
-      <p class="lead">方法、教程，和用过之后的记录。</p>
+      <h2 class="display-lg reveal">内容</h2>
+      <p class="lead reveal">每一项都有下载和使用说明。</p>
+      <div class="chips reveal" role="tablist" id="post-tabs"></div>
       <div class="tile__body posts" id="post-list"></div>
-    </div>
-  </section>
-
-  <section class="tile tile--light" id="resources">
-    <div class="wrap">
-      <h2 class="display-lg">工具与链接</h2>
-      <p class="lead">常用，也值得推荐。</p>
-      <div class="chips" role="tablist" id="resource-tabs"></div>
-      <div class="tile__body resources" id="resource-list"></div>
     </div>
   </section>
 
   <section class="tile tile--dark" id="downloads">
     <div class="wrap">
-      <h2 class="display-lg">拿走即用。</h2>
-      <p class="lead">模板、清单和资料，点击即可下载。</p>
+      <h2 class="display-lg reveal">拿走即用。</h2>
+      <p class="lead reveal">按分类整理，点击即可下载。</p>
       <div class="tile__body downloads" id="download-list"></div>
     </div>
   </section>
@@ -73,8 +60,7 @@
   <footer class="footer">
     <div class="wrap">
       <div class="footer__links">
-        <a href="#posts">文章</a>
-        <a href="#resources">资源</a>
+        <a href="#posts">内容</a>
         <a href="#downloads">下载</a>
       </div>
       <div class="footer__legal">版权所有 © <span id="year"></span> <span data-site="author"></span>。保留所有权利。</div>

@@ -4,21 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>文章</title>
+  <script>document.documentElement.classList.add('anim'); setTimeout(() => { if (!window.Blog) document.documentElement.classList.remove('anim'); }, 3000);</script>
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
   <nav class="gnav">
     <div class="wrap">
       <a class="gnav__brand" href="./" data-site="name">Jerrimy工具站</a>
-      <a href="./#posts">文章</a>
-      <a href="./#resources">资源</a>
+      <a href="./#posts">内容</a>
       <a href="./#downloads">下载</a>
     </div>
   </nav>
   <nav class="subnav">
     <div class="wrap">
-      <span class="subnav__title">文章</span>
-      <span class="subnav__links"><a class="article__back" href="./#posts">返回文章列表</a></span>
+      <span class="subnav__title">使用说明</span>
+      <span class="subnav__links"><a class="article__back" href="./#posts">返回主页</a></span>
     </div>
   </nav>
 
@@ -26,7 +26,7 @@
     <article class="article">
       <header class="article__head">
         <h1 class="hero-display" id="post-title"></h1>
-        <div class="card__meta" id="post-meta"></div>
+        <div class="card__meta intro-item" id="post-meta"></div>
       </header>
       <div class="prose" id="post-body"><p class="empty">加载中…</p></div>
     </article>

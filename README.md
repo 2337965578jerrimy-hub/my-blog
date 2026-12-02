@@ -1,20 +1,20 @@
-# 我的博客
+# Jerrimy工具站
 
-纯静态网站（HTML + CSS + JS），无需构建，可直接部署到 GitHub Pages、Vercel、Netlify 等。
+纯静态网站（HTML + CSS + JS），无需构建，部署在 GitHub Pages。
 
 ## 目录
 
-- `content.json`：站点名称、简介、联系方式，以及文章、资源、下载的列表
-- `posts/`：文章正文（Markdown），文件名 = `slug.md`
+- `content.json`：站点名称、简介、分类列表，以及内容和下载的列表
+- `posts/`：使用说明正文（Markdown），文件名 = `slug.md`
 - `files/`：供下载的文件
-- `index.html`：主页；`post.html`：文章页
+- `index.html`：主页；`post.html`：说明页
 - `assets/`：样式与脚本
 
 ## 添加内容
 
-- **文章**：在 `posts/` 新建 `xxx.md`，再在 `content.json` 的 `posts` 里加一项（`slug` 填 `xxx`）。
-- **资源**：在 `resources` 里加一项（`name`、`url`、`category`、`desc`）。
-- **下载**：把文件放进 `files/`，再在 `downloads` 里加一项（`name`、`file`、`size`、`desc`）。
+- **分类**：在 `categories` 里加一个名字，主页会自动多出一个筛选按钮。
+- **内容**：在 `posts/` 新建 `xxx.md`，再在 `posts` 里加一项（`slug` 填 `xxx`，`category` 填上面的分类名）。
+- **下载**：把文件放进 `files/`，再在 `downloads` 里加一项（`name`、`category`、`file`、`size`、`desc`；`post` 填对应说明的 slug，`saveAs` 可指定下载后的文件名）。
 
 ## 本地预览
 

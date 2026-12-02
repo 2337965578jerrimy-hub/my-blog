@@ -2,50 +2,30 @@
   "site": {
     "name": "Jerrimy工具站",
     "tagline": "收集有用的东西。",
-    "intro": "笔记、工具，和可以直接拿走的文件。",
+    "intro": "AI 创作用得上的工具和模板，拿走即用。",
     "author": "Jerrimy"
   },
+  "categories": ["Claude Skill", "创作模板"],
   "posts": [
     {
       "slug": "ai-shortfilm-canvas",
+      "category": "创作模板",
       "title": "AI 短片前期画布：开拍前把片子想清楚",
       "date": "2026-12-02",
-      "tags": ["AI 工具", "短片"],
+      "tags": ["AI 短片", "分镜"],
       "summary": "一张网页画布，整理故事、画风、场景、角色、分镜和音乐，让每个 AI 镜头风格一致。附下载、使用说明和 ShotDeck 参考库。"
     },
     {
       "slug": "motion-showreel",
+      "category": "Claude Skill",
       "title": "motion-showreel：用一句话做动画视频的 Skill",
       "date": "2026-12-02",
-      "tags": ["AI 工具", "动画"],
+      "tags": ["动画", "视频"],
       "summary": "下载、安装与使用说明。原作者 ConardLi（garden-skills，MIT 许可），本站转载分享。"
-    },
-    {
-      "slug": "how-to-add-content",
-      "title": "如何往这个博客里添加内容",
-      "date": "2026-12-01",
-      "tags": ["使用说明"],
-      "summary": "写一篇 Markdown，在 content.json 里加一行，提交后网站自动更新。"
-    },
-    {
-      "slug": "design-notes",
-      "title": "这个博客的设计笔记",
-      "date": "2026-11-28",
-      "tags": ["设计"],
-      "summary": "大留白、黑白交替的区块、唯一的一种蓝：让内容自己说话。"
     }
   ],
-  "resources": [
-    { "name": "MDN Web Docs", "url": "https://developer.mozilla.org/zh-CN/", "category": "开发", "desc": "最可靠的 Web 技术文档，HTML、CSS、JavaScript 都查这里。" },
-    { "name": "Can I use", "url": "https://caniuse.com/", "category": "开发", "desc": "查某个前端特性在各浏览器里的支持情况。" },
-    { "name": "Google Fonts", "url": "https://fonts.google.com/", "category": "设计", "desc": "免费可商用的网页字体库。" },
-    { "name": "Coolors", "url": "https://coolors.co/", "category": "设计", "desc": "快速生成和调整配色方案。" },
-    { "name": "Excalidraw", "url": "https://excalidraw.com/", "category": "效率", "desc": "手绘风格的在线白板，画草图和流程图很快。" },
-    { "name": "Squoosh", "url": "https://squoosh.app/", "category": "效率", "desc": "在浏览器里压缩图片，不上传服务器。" }
-  ],
   "downloads": [
-    { "name": "AI 短片前期画布", "file": "files/ai-shortfilm-canvas.html", "saveAs": "AI短片前期画布.html", "size": "15 KB", "desc": "用浏览器打开即可使用的前期策划画布，使用说明见同名文章" },
-    { "name": "motion-showreel 动画 Skill v0.2.1", "file": "files/motion-showreel-v0.2.1.zip", "size": "486 KB", "desc": "用代码做动画视频的 Skill，使用说明见同名文章。作者 ConardLi，出自 github.com/ConardLi/garden-skills，MIT 许可" },
-    { "name": "Markdown 文章模板", "file": "files/post-template.md", "size": "1 KB", "desc": "新建文章时复制这个模板。" }
+    { "name": "AI 短片前期画布", "category": "创作模板", "post": "ai-shortfilm-canvas", "file": "files/ai-shortfilm-canvas.html", "saveAs": "AI短片前期画布.html", "size": "15 KB", "desc": "用浏览器打开即可使用的前期策划画布" },
+    { "name": "motion-showreel 动画 Skill v0.2.1", "category": "Claude Skill", "post": "motion-showreel", "file": "files/motion-showreel-v0.2.1.zip", "size": "486 KB", "desc": "用代码做动画视频的 Skill。作者 ConardLi，出自 github.com/ConardLi/garden-skills，MIT 许可" }
   ]
 }
