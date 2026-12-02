@@ -4,7 +4,7 @@ const Blog = (() => {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   async function load() {
-    const res = await fetch('content.json', { cache: 'no-cache' });
+    const res = await fetch(`content.json?t=${Date.now()}`, { cache: 'no-store' });
     const data = await res.json();
     data.posts.sort((a, b) => b.date.localeCompare(a.date));
     document.querySelectorAll('[data-site]').forEach((el) => { el.textContent = data.site[el.dataset.site] ?? ''; });
@@ -154,7 +154,7 @@ const Blog = (() => {
       fig.innerHTML = `<img src="${esc(p.cover)}" alt="${esc(p.title)} 封面">`;
       fig.hidden = false;
     }
-    const res = await fetch(`posts/${encodeURIComponent(p.slug)}.md`, { cache: 'no-cache' });
+    const res = await fetch(`posts/${encodeURIComponent(p.slug)}.md?t=${Date.now()}`, { cache: 'no-store' });
     $('#post-body').innerHTML = res.ok ? marked.parse(await res.text()) : '<p>文章文件不存在：请检查 posts 文件夹里的文件名是否与 slug 一致。</p>';
     reveal([...$('#post-body').children], 0.06);
   }
