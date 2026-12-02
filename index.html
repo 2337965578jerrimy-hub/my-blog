@@ -6,21 +6,35 @@
   <title>Jerrimy工具站</title>
   <meta name="description" content="AI 创作用得上的工具和模板，拿走即用。">
   <script>document.documentElement.classList.add('anim'); setTimeout(() => { if (!window.Blog) document.documentElement.classList.remove('anim'); }, 3000);</script>
-  <link rel="stylesheet" href="assets/style.css?v=20261202-2">
+  <link rel="icon" href="assets/brand/logo-mark.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/brand/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jerrimy工具站">
+  <meta property="og:title" content="Jerrimy工具站">
+  <meta property="og:description" content="收集有用的东西。AI 创作用得上的工具和模板，拿走即用。">
+  <meta property="og:url" content="https://2337965578jerrimy-hub.github.io/my-blog/">
+  <meta property="og:image" content="https://2337965578jerrimy-hub.github.io/my-blog/assets/brand/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/style.css?v=20261202-10">
 </head>
 <body>
   <nav class="gnav">
     <div class="wrap">
-      <a class="gnav__brand" href="./" data-site="name">Jerrimy工具站</a>
-      <a href="#posts">内容</a>
+      <a class="gnav__brand" href="./"><img src="assets/brand/logo-mark.svg" alt=""><span data-site="name">Jerrimy工具站</span></a>
+      <span class="nav-cats" data-nav></span>
       <a href="#downloads">下载</a>
     </div>
   </nav>
   <nav class="subnav">
     <div class="wrap">
-      <span class="subnav__title" data-site="name">Jerrimy工具站</span>
+      <a class="subnav__title" href="./"><img src="assets/brand/logo-mark.svg" alt=""><span data-site="name">Jerrimy工具站</span></a>
       <span class="subnav__links">
-        <a href="#posts">内容</a>
+        <span class="nav-cats" data-nav></span>
         <a href="#downloads">下载</a>
         <a class="btn btn--primary" href="#downloads">免费下载</a>
       </span>
@@ -29,30 +43,44 @@
 
   <header class="tile tile--light hero">
     <div class="wrap">
-      <p class="tagline intro-item">Skill · 模板 · 下载</p>
+      <div class="brand" role="img" aria-label="Jerrimy">
+        <img class="brand__mark" src="assets/brand/logo-mark.svg" alt="">
+        <svg class="brand__word" viewBox="-30 20 712 260" aria-hidden="true">
+          <defs>
+            <linearGradient id="wm-grad" x1="-20" y1="0" x2="660" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#0a84ff"/>
+              <stop offset="1" stop-color="#bf5af2"/>
+            </linearGradient>
+          </defs>
+          <g fill="none" stroke="url(#wm-grad)" stroke-width="28" stroke-linecap="round" stroke-linejoin="round">
+            <path style="--i:0" pathLength="1" d="M52 44 V160 C52 192 34 206 8 206 C-6 206 -14 202 -20 196"/>
+            <path style="--i:1" pathLength="1" d="M90 152 H182 C182 124 162 104 136 104 C110 104 90 126 90 154 C90 182 110 204 138 204 C156 204 170 196 178 182"/>
+            <path style="--i:2" pathLength="1" d="M220 106 V202 M220 146 C220 120 236 104 262 104"/>
+            <path style="--i:3" pathLength="1" d="M296 106 V202 M296 146 C296 120 312 104 338 104"/>
+            <path style="--i:4" pathLength="1" d="M374 106 V202"/>
+            <path style="--i:5" pathLength="1" d="M414 106 V202 M414 142 C414 118 428 104 450 104 C472 104 484 118 484 142 V202 M484 142 C484 118 498 104 520 104 C542 104 554 118 554 142 V202"/>
+            <path style="--i:6" pathLength="1" d="M590 106 L630 198 M670 106 L622 220 C612 244 600 254 578 254"/>
+          </g>
+          <circle class="brand__dot" cx="374" cy="58" r="17" fill="url(#wm-grad)"/>
+        </svg>
+      </div>
+      <p class="tagline intro-item">Skill · 工具 · AI 创作</p>
       <h1 class="hero-display" id="hero-title" data-site="tagline">收集有用的东西。</h1>
       <p class="lead intro-item" data-site="intro"></p>
       <div class="tile__ctas intro-item">
-        <a class="btn btn--primary" href="#posts">浏览内容</a>
+        <a class="btn btn--primary" href="#content">浏览内容</a>
         <a class="btn btn--secondary" href="#downloads">直接下载</a>
       </div>
       <div class="hero__stats intro-item" id="hero-stats"></div>
     </div>
   </header>
 
-  <section class="tile tile--parchment" id="posts">
-    <div class="wrap">
-      <h2 class="display-lg reveal">内容</h2>
-      <p class="lead reveal">每一项都有下载和使用说明。</p>
-      <div class="chips reveal" role="tablist" id="post-tabs"></div>
-      <div class="tile__body posts" id="post-list"></div>
-    </div>
-  </section>
+  <div id="content"></div>
 
   <section class="tile tile--dark" id="downloads">
     <div class="wrap">
       <h2 class="display-lg reveal">拿走即用。</h2>
-      <p class="lead reveal">按分类整理，点击即可下载。</p>
+      <p class="lead reveal">按分区整理，点击即可下载。</p>
       <div class="tile__body downloads" id="download-list"></div>
     </div>
   </section>
@@ -60,14 +88,14 @@
   <footer class="footer">
     <div class="wrap">
       <div class="footer__links">
-        <a href="#posts">内容</a>
+        <span class="nav-cats" data-nav></span>
         <a href="#downloads">下载</a>
       </div>
       <div class="footer__legal">版权所有 © <span id="year"></span> <span data-site="author"></span>。保留所有权利。</div>
     </div>
   </footer>
 
-  <script src="assets/app.js?v=20261202-2"></script>
+  <script src="assets/app.js?v=20261202-10"></script>
   <script>Blog.home();</script>
 </body>
 </html>

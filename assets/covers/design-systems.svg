@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+  <defs>
+    <clipPath id="left">
+      <rect x="0" y="0" width="320" height="400">
+        <animate attributeName="width" dur="5s" repeatCount="indefinite" values="320;440;200;320" keyTimes="0;0.25;0.75;1" calcMode="spline" keySplines="0.45 0 0.2 1;0.45 0 0.2 1;0.45 0 0.2 1"/>
+      </rect>
+    </clipPath>
+  </defs>
+
+  <!-- Claude style: cream canvas, serif display, coral button, dark code card -->
+  <g>
+    <rect width="640" height="400" fill="#faf9f5"/>
+    <text x="48" y="112" fill="#6c6a64" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="14" letter-spacing="1.5">CLAUDE 风格</text>
+    <text x="44" y="210" fill="#141413" font-family="Georgia, 'Times New Roman', 'Songti SC', serif" font-size="112" letter-spacing="-3">Aa</text>
+    <rect x="48" y="248" width="132" height="40" rx="8" fill="#cc785c"/>
+    <text x="114" y="273" fill="#ffffff" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="14" font-weight="500" text-anchor="middle">开始使用</text>
+    <rect x="48" y="304" width="132" height="40" rx="8" fill="#faf9f5" stroke="#e6dfd8"/>
+    <rect x="344" y="72" width="248" height="256" rx="12" fill="#181715"/>
+    <circle cx="368" cy="96" r="4" fill="#5db8a6"/>
+    <rect x="360" y="116" width="216" height="196" rx="8" fill="#1f1e1b"/>
+    <g>
+      <rect x="376" y="134" width="40" height="8" rx="4" fill="#cc785c"/><rect x="424" y="134" width="70" height="8" rx="4" fill="#faf9f5"/>
+      <rect x="376" y="156" width="120" height="8" rx="4" fill="#a09d96"/>
+      <rect x="390" y="178" width="60" height="8" rx="4" fill="#faf9f5"/><rect x="458" y="178" width="80" height="8" rx="4" fill="#e8a55a"/>
+      <rect x="390" y="200" width="96" height="8" rx="4" fill="#a09d96"/>
+      <rect x="376" y="222" width="24" height="8" rx="4" fill="#faf9f5"/>
+    </g>
+  </g>
+
+  <!-- Apple style: white over graphite tile, SF-like bold sans, blue pills -->
+  <g clip-path="url(#left)">
+    <rect width="640" height="400" fill="#ffffff"/>
+    <rect y="232" width="640" height="168" fill="#272729"/>
+    <text x="48" y="112" fill="#7a7a7a" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="14" letter-spacing="1.5">APPLE 风格</text>
+    <text x="44" y="210" fill="#1d1d1f" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="112" font-weight="700" letter-spacing="-4">Aa</text>
+    <rect x="48" y="264" width="132" height="40" rx="20" fill="#0066cc"/>
+    <text x="114" y="289" fill="#ffffff" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="14" text-anchor="middle">了解更多</text>
+    <rect x="48" y="316" width="132" height="40" rx="20" fill="none" stroke="#2997ff"/>
+    <text x="114" y="341" fill="#2997ff" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="14" text-anchor="middle">购买</text>
+    <rect x="344" y="72" width="248" height="256" rx="18" fill="#f5f5f7"/>
+    <rect x="404" y="120" width="128" height="128" rx="28" fill="#ffffff" stroke="#e0e0e0"/>
+    <rect x="420" y="276" width="96" height="28" rx="14" fill="#0066cc"/>
+  </g>
+
+  <!-- divider handle -->
+  <g>
+    <rect x="-1" y="0" width="2" height="400" fill="#ffffff"/>
+    <rect x="-1" y="0" width="2" height="400" fill="#000000" opacity="0.15"/>
+    <circle cx="0" cy="200" r="18" fill="#ffffff" stroke="#d2d2d7"/>
+    <path d="M-6 194 l-6 6 6 6 M6 194 l6 6 -6 6" fill="none" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <animateTransform attributeName="transform" type="translate" dur="5s" repeatCount="indefinite" values="320 0;440 0;200 0;320 0" keyTimes="0;0.25;0.75;1" calcMode="spline" keySplines="0.45 0 0.2 1;0.45 0 0.2 1;0.45 0 0.2 1"/>
+  </g>
+</svg>
