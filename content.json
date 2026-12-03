@@ -118,6 +118,30 @@
         "运镜"
       ],
       "summary": "在 Blender 里做一段运镜预演，配一张首帧图，写成能精确控制镜头路线的提示词。"
+    },
+    {
+      "slug": "saas-animation",
+      "category": "ai",
+      "cover": "assets/covers/saas-animation.svg",
+      "title": "产品宣传动画 Skill",
+      "date": "2026-12-03",
+      "tags": [
+        "4K",
+        "动画"
+      ],
+      "summary": "先出编号分镜让你确认，再用代码做出 8–20 秒的产品宣传动画，渲染成 4K 视频。"
+    },
+    {
+      "slug": "magi-2-video-prompting",
+      "category": "ai",
+      "cover": "assets/covers/magi-2-video-prompting.svg",
+      "title": "MAGI-2 提示词 Skill",
+      "date": "2026-12-03",
+      "tags": [
+        "GenHQ",
+        "视频提示词"
+      ],
+      "summary": "一句大白话变成能直接粘贴的 MAGI-2 提示词，画面、镜头、台词和声音一次写好。"
     }
   ],
   "shortcuts": [],
@@ -196,6 +220,22 @@
       "file": "files/dk-dan-kieft-seedance-blender-prompting.zip",
       "size": "3 KB",
       "desc": "首帧图 + 运镜预演写提示词。作者 Dan Kieft"
+    },
+    {
+      "name": "产品宣传动画 Skill",
+      "category": "ai",
+      "post": "saas-animation",
+      "file": "files/saas-animation.zip",
+      "size": "55 KB",
+      "desc": "用代码做 4K 产品宣传动画。来自 Claude 插件，作者未注明"
+    },
+    {
+      "name": "MAGI-2 提示词 Skill",
+      "category": "ai",
+      "post": "magi-2-video-prompting",
+      "file": "files/magi-2-video-prompting.zip",
+      "size": "3 KB",
+      "desc": "写 MAGI-2 视频提示词。作者 GenHQ"
     }
   ]
 }
