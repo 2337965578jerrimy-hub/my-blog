@@ -27,81 +27,101 @@
       "slug": "character-sheet-prompt",
       "category": "ai",
       "cover": "assets/covers/character-sheet.jpg",
-      "title": "角色设定图提示词：填空生成器 + 完整模板",
+      "title": "角色设定图提示词",
       "date": "2026-12-02",
       "tags": [
         "角色设定",
         "提示词"
       ],
-      "summary": "一张版式模版图，配上填空生成器和中英文完整提示词。文字描述新人物、或者用自己的照片，都能出一张三视图加细节特写的角色设定图。"
+      "summary": "有没有参考图都能用的两个中文模版，出一张正面、纯侧面头像加无头全身的设定图。"
     },
     {
       "slug": "design-systems",
       "category": "tools",
       "cover": "assets/covers/design-systems.svg",
-      "title": "两套 AI 设计系统：Apple 风格与 Claude 风格",
+      "title": "两套 AI 设计系统",
       "date": "2026-12-02",
       "tags": [
-        "设计系统",
-        "DESIGN.md"
+        "VoltAgent",
+        "设计系统"
       ],
-      "summary": "下载后放进项目，Claude Code、Cursor、Claude Design 就能按这套风格做出统一好看的页面。原文出自 VoltAgent/awesome-design-md（MIT 许可）。"
+      "summary": "放进项目，让 AI 照着 Apple 或 Claude 的风格，做出统一好看的页面。"
     },
     {
       "slug": "ai-shortfilm-canvas",
       "category": "ai",
       "cover": "assets/covers/ai-shortfilm-canvas.svg",
-      "title": "AI 短片前期画布：开拍前把片子想清楚",
+      "title": "AI 短片前期画布",
       "date": "2026-12-02",
       "tags": [
-        "AI 短片",
+        "AI短片",
         "分镜"
       ],
-      "summary": "一张网页画布，整理故事、画风、场景、角色、分镜和音乐，让每个 AI 镜头风格一致。附下载、使用说明和 ShotDeck 参考库。"
+      "summary": "开拍前把故事、画风、场景、角色和分镜整理在一张画布上，让每个镜头风格一致。"
     },
     {
       "slug": "motion-showreel",
       "category": "skill",
       "cover": "assets/covers/motion-showreel.svg",
-      "title": "motion-showreel：用一句话做动画视频的 Skill",
+      "title": "动画视频 Skill",
       "date": "2026-12-02",
       "tags": [
-        "动画",
-        "视频"
+        "ConardLi",
+        "动画"
       ],
-      "summary": "下载、安装与使用说明。原作者 ConardLi（garden-skills，MIT 许可），本站转载分享。"
-    }
-  ],
-  "shortcuts": [
+      "summary": "用一句话描述想要的视频，AI 用代码做成动画，交付 MP4 和能改的源码。"
+    },
     {
-      "category": "tools",
-      "title": "角色设定图提示词生成器",
-      "summary": "填空就能拿到完整的角色设定图提示词，中英文都有，浏览器里直接用。",
-      "href": "files/character-sheet-prompt.html",
-      "cover": "assets/covers/dl-prompt-generator.svg",
-      "tags": ["在线工具", "角色设定"]
+      "slug": "dk-shortform-scriptwriter",
+      "category": "skill",
+      "cover": "assets/covers/dk-shortform-scriptwriter.svg",
+      "title": "短视频口播脚本 Skill",
+      "date": "2026-12-03",
+      "tags": [
+        "Dan Kieft",
+        "脚本"
+      ],
+      "summary": "给一个主题，它先查资料、给 3 个开头让你挑，再写出像真人讲故事的 20–90 秒口播脚本。"
+    },
+    {
+      "slug": "dk-film-director-brain",
+      "category": "skill",
+      "cover": "assets/covers/dk-film-director-brain.svg",
+      "title": "AI 短片导演 Skill",
+      "date": "2026-12-03",
+      "tags": [
+        "Dan Kieft",
+        "AI短片"
+      ],
+      "summary": "从故事到剧本、参考图提示词，再到每个镜头的 Seedance 提示词，一步一步陪你把短片想清楚。"
+    },
+    {
+      "slug": "dk-seedance-2-5-prompter",
+      "category": "skill",
+      "cover": "assets/covers/dk-seedance-2-5-prompter.svg",
+      "title": "Seedance 2.5 提示词 Skill",
+      "date": "2026-12-03",
+      "tags": [
+        "Dan Kieft",
+        "Seedance"
+      ],
+      "summary": "单镜头、多镜头、参考图、运镜和声音，写成能直接粘贴进即梦的视频提示词。"
+    },
+    {
+      "slug": "dk-dan-kieft-seedance-blender-prompting",
+      "category": "skill",
+      "cover": "assets/covers/dk-dan-kieft-seedance-blender-prompting.svg",
+      "title": "Blender 运镜参考 Skill",
+      "date": "2026-12-03",
+      "tags": [
+        "Dan Kieft",
+        "运镜"
+      ],
+      "summary": "在 Blender 里做一段运镜预演，配一张首帧图，写成能精确控制镜头路线的提示词。"
     }
   ],
+  "shortcuts": [],
   "downloads": [
-    {
-      "name": "角色设定图模版",
-      "category": "ai",
-      "post": "character-sheet-prompt",
-      "file": "files/character-sheet-template.jpg",
-      "saveAs": "角色设定图模版.jpg",
-      "size": "357 KB",
-      "desc": "生成时和提示词一起上传，只提供排版"
-    },
-    {
-      "name": "角色设定图提示词生成器",
-      "category": "ai",
-      "post": "character-sheet-prompt",
-      "file": "files/character-sheet-prompt.html",
-      "cover": "assets/covers/dl-prompt-generator.svg",
-      "saveAs": "角色设定图提示词生成器.html",
-      "size": "32 KB",
-      "desc": "填空拿提示词，浏览器打开即可使用"
-    },
     {
       "name": "Apple 风格设计系统",
       "category": "tools",
@@ -125,19 +145,57 @@
       "category": "ai",
       "post": "ai-shortfilm-canvas",
       "file": "files/ai-shortfilm-canvas.html",
-      "cover": "assets/covers/dl-shortfilm-canvas.svg",
       "saveAs": "AI短片前期画布.html",
       "size": "15 KB",
       "desc": "用浏览器打开即可使用的前期策划画布"
     },
     {
-      "name": "motion-showreel 动画 Skill v0.2.1",
+      "name": "动画视频 Skill",
       "category": "skill",
       "post": "motion-showreel",
       "file": "files/motion-showreel-v0.2.1.zip",
-      "cover": "assets/covers/dl-motion-showreel.svg",
       "size": "486 KB",
       "desc": "用代码做动画视频的 Skill。作者 ConardLi，出自 github.com/ConardLi/garden-skills，MIT 许可"
+    },
+    {
+      "name": "短视频口播脚本 Skill",
+      "category": "skill",
+      "post": "dk-shortform-scriptwriter",
+      "file": "files/dk-shortform-scriptwriter.zip",
+      "size": "8 KB",
+      "desc": "写 20–90 秒口播脚本。作者 Dan Kieft"
+    },
+    {
+      "name": "AI 短片导演 Skill",
+      "category": "skill",
+      "post": "dk-film-director-brain",
+      "file": "files/dk-film-director-brain.zip",
+      "size": "26 KB",
+      "desc": "从故事到剧本、参考图、镜头提示词。作者 Dan Kieft"
+    },
+    {
+      "name": "角色设定图 Skill",
+      "category": "ai",
+      "post": "character-sheet-prompt",
+      "file": "files/dk-character-sheet-prompter.zip",
+      "size": "5 KB",
+      "desc": "让 Claude 看图自动写角色设定图提示词。作者 Dan Kieft"
+    },
+    {
+      "name": "Seedance 2.5 提示词 Skill",
+      "category": "skill",
+      "post": "dk-seedance-2-5-prompter",
+      "file": "files/dk-seedance-2-5-prompter.zip",
+      "size": "8 KB",
+      "desc": "写可直接粘贴的视频提示词。作者 Dan Kieft"
+    },
+    {
+      "name": "Blender 运镜参考 Skill",
+      "category": "skill",
+      "post": "dk-dan-kieft-seedance-blender-prompting",
+      "file": "files/dk-dan-kieft-seedance-blender-prompting.zip",
+      "size": "3 KB",
+      "desc": "首帧图 + 运镜预演写提示词。作者 Dan Kieft"
     }
   ]
 }

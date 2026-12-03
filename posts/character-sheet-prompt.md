@@ -1,259 +1,201 @@
-做 AI 短片或 AI 漫剧，人物最容易"变脸"。解决办法是先给每个角色出一张**角色设定图**：正面、侧面、背面、面部特写、俯视，再加一排发质、眼睛、嘴、服装面料的微距细节。之后每个镜头都拿这张图当参考，人物才稳。
+做 AI 短片或 AI 漫剧，人物最容易"变脸"。解决办法是先给每个角色出一张**角色设定图**，之后每个镜头都拿它当参考图，人物才稳。
 
-这里提供三样东西：**一张版式模版图**、**一个填空生成器**、**四份完整提示词**。想省事就用生成器填空，想自己改就直接复制完整提示词。
+这里有**两个提示词模版**，按你手上有没有人物参考图来选：
 
-<p>
-<a href="files/character-sheet-prompt.html" target="_blank" rel="noopener">打开填空生成器</a>
-　·　
-<a href="files/character-sheet-template.jpg" download="角色设定图模版.jpg">下载模版图（JPG）</a>
-</p>
+- **模版一：有参考图**。已经有这个人物的照片或图片，AI 照着这张脸出设定图，最稳。
+- **模版二：没有参考图**。人物还只在你脑子里，全靠文字把长相描述出来。
+
+不想自己填？下面还有一个 **Skill**：装进你的 AI 以后，发一张人物图，它会自动看图把提示词写好。
 
 > 先定人，再拍戏。
 
-## 两种用法
+## 出来是什么样
 
-| | 模式一：文字描述人物 | 模式二：用参考照片 |
-|---|---|---|
-| **适合** | 凭空设计一个新角色 | 已经有一张人物照片，想让 AI 照着这个人出设定图 |
-| **上传** | 只传模版图 | 图1 模版图 + 图2 人物照片（换衣服可以再传图3） |
-| **要写** | 外貌 + 服装 + 细节 | 服装 + 细节（长相以照片为准） |
+一张横版 16:9 的设定图，中间一条细线分成左右两半：
 
-模版图**只提供排版**，提示词里已经写明"不要复制模版里的人"，所以每次都能出新的人物。
-
-## 用填空生成器
-
-1. 打开 [填空生成器](files/character-sheet-prompt.html)，选模式一或模式二，再选中文或英文提示词。
-2. 按表格填人物、服装、下排细节格。不会写可以先点「填入示例」看看每一项写多细。
-3. 右边会实时拼出完整提示词，没填的项会高亮成 `[ ]`。
-4. 点「复制提示词」，连同模版图（模式二再加人物照片）一起发给 ChatGPT、Gemini、即梦、Higgsfield 等支持参考图的生图工具，比例选 **16:9**。
-
-填写的内容会保存在你自己的浏览器里，下次打开还在。
-
-## 生图工具怎么选
-
-| 工具 | 说明 |
+| 左半边：三个头像 | 右半边：两个无头全身像 |
 |---|---|
-| **ChatGPT（GPT-Image）** | 排版和图上文字最准，推荐首选 |
-| **Gemini（Nano Banana）** | 人脸保持得好，适合模式二 |
-| **即梦 / 可灵** | 用中文提示词，上传参考图时选"主体参考" |
-| **Midjourney** | 图上小字容易乱码，人脸还原一般 |
+| 上面一个大的**正面**头肩像 | 左边**正面**全身，从肩膀到脚 |
+| 下面两个小的**左侧面**和**右侧面**，都是转满 90 度的纯侧面 | 右边**背面**全身，和正面完全对齐 |
 
-## 完整提示词：直接复制
+下面这张就是用本页的提示词在 Higgsfield（Seedream 5.5 模型）生成的，人物也是 AI 生成的虚构人物：
 
-下面四份是不带填空的完整版，`[ ]` 里的内容换成你自己的。
+<p><img src="assets/examples/character-sheet-example.jpg" alt="角色设定图示例：左边正面和左右侧面头像，右边无头的正面和背面全身" loading="lazy"></p>
 
-### 模式一 · 中文
+仔细看会发现，正面全身那张右边的口袋上还留着一行小字，这是从参考图里带过来的。这种小瑕疵用生图工具的局部重绘涂掉就行，不用整张重做。
 
-```
-参考图仅作为【版式模板】使用：严格复制它的整体布局、画面数量、各画面位置和比例、浅灰色摄影棚背景、标题字体、身高标尺、下排细节格排列和底部信息栏样式。不要复制参考图中人物的长相、发型和服装，新人物的长相必须与参考图人物明显不同。
+全身像故意不画头：头和脸交给左边的三个头像，全身像只负责体型和服装，AI 不会在全身图里把脸画歪。背景是纯灰色，没有道具、没有配饰，干扰越少，后面拿它做参考越稳。
 
-重要：上排前两个画面（FRONT (NO HEAD)、SIDE (NO HEAD)）的画面上沿裁切在锁骨上方的脖子位置，下巴、嘴巴和头发都不能出现在画面中。
+## 模版一：有参考图
 
-【新人物】
-[年龄]岁[国籍/人种][性别]，职业[职业]，身高[ ]cm，体重[ ]kg，[体型]，[肤色]，[发型发色]，[眼睛颜色]，[面部特征]，[纹身/穿孔]，保留自然皮肤瑕疵。
+1. **准备一张人物参考图**：脸清楚、光线均匀，最好是正面全身，连鞋一起入镜。只有大头照也行，AI 会按你写的服装补全身体。
+2. **复制下面的提示词**，把所有【 】换成你的人物：看着参考图写发型、胡子、眼睛颜色、体型，还有每一件衣服。
+3. **一起发给生图工具**：先传参考图，再贴提示词，比例选 **16:9**。
 
-【服装】
-- 上衣：[颜色 + 款式 + 面料 + 细节]
-- 下装：[ ]
-- 鞋子：[ ]
-- 配饰：[ ]
-- 手持道具：[ ]
-服装合身自然，有真实的褶皱和垂坠感，所有画面中服装完全一致。
+提示词里的 `@image1` 指你上传的第一张图，也就是参考图。Higgsfield 直接认这个写法，ChatGPT、Gemini、即梦也看得懂，不用改。参考图的衣服上最好别有字和 Logo，有的话设定图会照搬过去。
 
-整体风格：写实摄影风格角色设定展板，横版16:9，浅灰色（#D9D9D9）摄影棚背景，四周留白边，像印刷出来的服装设计展板。柔和均匀的棚拍布光，高端时尚画册摄影质感，真实相机拍摄效果。
+```text
+这张图是一张角色设定图，分成左右两部分，中间用一条细竖线隔开。
 
-【上排，从左到右5个画面】
-1. FRONT (NO HEAD)：正面全身，从脖子处裁切，头部不入画，只拍到脖子到脚，双臂自然下垂。
-2. SIDE (NO HEAD)：右侧面全身，从脖子处裁切，头部不入画，只拍到脖子到脚。
-3. BACK：背面全身，包含头部，展示后脑头发和服装背面细节。
-4. FRONT CLOSE-UP：大尺寸正面胸像特写，宽度约为全身图的两倍，从头顶到锁骨，清晰展示五官、皮肤特征、配饰和发型。
-5. TOP-DOWN VIEW：从正上方俯拍全身，人物微微低头，能看到头顶、肩膀、道具和鞋尖。
-画面最右侧有一把竖向身高标尺，刻度0–180，顶端和底端标注"CM"。
-每个画面上方有小号无衬线英文大写标题。
+左半部分：这个【男人／女人／男孩／女孩】的三个头像，脸与 @image1 完全一致：【发型：颜色、长短、剪法、怎么梳】，【胡子，没有就删掉这一项】，【眼睛颜色】的眼睛，五官不变。排成上面一个大的、下面两个小的：
 
-【下排，一排小方格微距细节图，每格上方有小号英文大写标签】
-面部细节图要保留足够的周围区域，能一眼看出是哪个部位，不要只拍局部纹理。
-- HAIR TEXTURE：发丝微距，展示真实发质、发色、光泽和发尾走向
-- [面部特征] DETAIL：[描述]
-- [纹身/穿孔] DETAILS：[描述]
-- SKIN TEXTURE：皮肤微距，真实毛孔和自然肤色不均
-- EYE COLOR：单只眼睛微距，虹膜纹理清晰，睫毛自然
-- MOUTH DETAIL：嘴部区域特写，取景从鼻尖下方到下巴，横向构图，完整展示双唇、人中和嘴角，嘴唇自然闭合
-- [上衣名称] DETAIL：[面料/细节描述]
-- [下装名称] DETAIL：[面料/细节描述]
-- SHOES DETAIL：[鞋子特写]
-- [配饰/道具名称] DETAIL：[特写描述]
-- COLOR PALETTE：4个纯色方块，取自人物和服装的主色，下方分别标注小字 "[颜色1]"、"[颜色2]"、"[颜色3]"、"[颜色4]"
+上方大图：正面头肩像，正对镜头，中性表情，不笑。
 
-【底部信息栏】一条细横线下方，小号无衬线英文大写文字，左右分散排列：
-HEIGHT: [ ] CM    WEIGHT: [ ] KG    NATIONALITY: [ ]    OCCUPATION: [ ]    NOTES: [ ]
+下方两张小图并排：左边是严格的左侧面头肩像，头转满 90 度朝向画面左侧，是完全平的侧面轮廓，一点都不朝镜头偏转，能看清【鼻子、嘴唇、胡子（没有就删掉）、下颌线、下巴和耳朵】的完整轮廓。右边是严格的右侧面头肩像，头转满 90 度朝向画面右侧，和左边镜像对称。两个侧面都不能是四分之三侧面。
 
-要求：所有画面是同一个人、同一套服装；整洁的网格排版；细节图都是真实微距摄影，有景深和质感，不要纯色块；超高细节，8K，真实皮肤毛孔，不要美颜，不要插画风格化，不要水印。
+三个头像都露出【最外面那件衣服，以及领口里面那层】。
+
+右半部分：两个并排的全身像，都没有头。
+
+左边：正面全身，从肩膀拍到脚，站直，放松站姿，双臂自然垂在身体两侧，双脚完整入画。
+
+右边：从正后方拍的背面全身，和正面全身的大小、取景、站姿、光线、鞋子完全一致。
+
+两个全身像里，头和脖子都不存在，原本头和脖子的位置是干净的灰色背景：没有头，没有脖子，没有裁切线，没有渐隐。身体是有体积的实心人体，不是悬空的空衣服：【上衣】撑在真实的肩膀和躯干上，袖子里有手臂，袖口露出手。
+
+体型：【身高和体型，写两三个具体特点】。两个全身像的身材比例完全一致。
+
+服装，所有画面完全一致：【外层：颜色、面料、版型、领子、口袋、袖子、怎么穿】。【里层：颜色、领口、松紧】。【裤子或裙子：版型、颜色、水洗、裤脚、腰带】。【鞋子：款式、颜色、鞋底、鞋带、新旧】。正面全身能清楚看到【正面的关键细节】；背面全身能看到【背面的关键细节】。
+
+不要任何配饰：不要项链，不要链子，不要戒指，不要手表，不要手链，不要耳环耳钉，不要墨镜。手里不拿任何东西。衣服和鞋上不要 Logo，不要图案，不要印花。
+
+风格：干净的棚拍角色设定图，纯灰色背景，平而中性的棚拍光，哑光面料质感，35mm 镜头，各画面之间用细线分隔。
 ```
 
-### 模式一 · English
+## 模版二：没有参考图
 
-```
-Use the reference image ONLY as a LAYOUT TEMPLATE: exactly replicate its overall layout, number of panels, panel positions and proportions, light grey studio background, title typography, height ruler, bottom row of detail swatches and footer style. Do NOT copy the face, hairstyle or outfit of the person in the reference — the new character must look clearly different from them.
+没有参考图，长相就全靠文字。跟模版一比，开头那段要把**五官一项一项写出来**，并强调三个头像是同一个人。
 
-IMPORTANT: in the first two top panels (FRONT (NO HEAD), SIDE (NO HEAD)) the top edge of the frame cuts at the base of the neck just above the collarbones — no chin, no mouth, no hair visible.
+1. **先按下面的表格把人物想清楚**，每项都写具体的样子，别写"好看""帅气"这种感觉词。
+2. **复制下面的提示词**，把所有【 】换成你的人物。
+3. **直接发给生图工具**，不用上传图片，比例选 **16:9**。
 
-NEW CHARACTER:
-a [age]-year-old [nationality/ethnicity] [gender], [occupation], [ ] cm, [ ] kg, [body type], [skin tone], [hairstyle & color], [eye color], [facial features], [tattoos/piercings], natural skin imperfections.
+| 项目 | 怎么写 | 例子 |
+|---|---|---|
+| 年龄、性别、人种 | 写具体岁数 | 32 岁东亚男性 |
+| 脸型 | 圆、方、长、瓜子脸，下巴尖还是宽 | 偏长的方脸，下颌线清晰，下巴略宽 |
+| 眉毛 | 粗细、形状、浓淡 | 浓密的平直眉，眉尾略往下 |
+| 眼睛 | 单双眼皮、大小、眼型、颜色 | 内双，眼型细长，眼尾微微下垂，深棕色 |
+| 鼻子 | 高低、宽窄、鼻头 | 鼻梁中等高度，鼻头略圆 |
+| 嘴唇 | 厚薄、宽窄、嘴角 | 嘴唇偏薄，嘴角平直 |
+| 皮肤 | 肤色和质感 | 偏暖的小麦色，脸颊有几颗浅色雀斑 |
+| 发型 | 颜色、长短、剪法、怎么梳 | 黑色短发，两侧推短，头顶留长往后梳，额前一缕碎发 |
+| 标志特征 | 痣、疤、胡子、酒窝，让人一眼认出来 | 左边眉骨上有一道浅疤，下巴有短胡茬 |
+| 气质 | 一句话说他是什么样的人 | 沉默寡言的修车师傅，看起来有点疲惫 |
 
-OUTFIT:
-- Top: [color + style + fabric + details]
-- Bottoms: [ ]
-- Shoes: [ ]
-- Accessories: [ ]
-- Handheld prop: [ ]
-Clothing fits naturally with realistic folds and drape, identical in every panel.
+**最重要的是「标志特征」。** 普通的五官描述，AI 容易画成大众脸；一道疤、一颗痣、一种特别的发型，最能让这个人在每张图里都认得出来。
 
-STYLE: photorealistic character reference sheet, landscape 16:9, light grey (#D9D9D9) studio background with clean white margins, looks like a printed fashion design presentation board. Soft even studio lighting, high-end fashion catalog photography, shot on a real camera.
+```text
+这张图是一张角色设定图，分成左右两部分，中间用一条细竖线隔开。
 
-TOP ROW, five panels, left to right:
-1. "FRONT (NO HEAD)": full-body front view, cropped at the neck, head out of frame, neck to feet only, arms relaxed at sides.
-2. "SIDE (NO HEAD)": full-body right profile, cropped at the neck, head out of frame, neck to feet only.
-3. "BACK": full-body back view WITH head, showing back of hair and back details of the outfit.
-4. "FRONT CLOSE-UP": large front bust portrait, about twice the width of the body panels, from top of head to collarbones, clearly showing facial features, skin details, accessories and hairstyle.
-5. "TOP-DOWN VIEW": overhead shot from directly above, person slightly looking down, showing top of head, shoulders, prop and shoe tips.
-A vertical height ruler on the far right, marked 0–180, labeled "CM" at top and bottom.
-Small uppercase sans-serif title above each panel.
+左半部分：同一个【男人／女人／男孩／女孩】的三个头像，三个头像必须是同一个人，长相完全一致：【年龄】岁，【国籍/人种】；【脸型】；【眉毛】；【眼睛：单双眼皮、眼型、颜色】；【鼻子】；【嘴唇】；【肤色和皮肤特点】；【发型：颜色、长短、剪法、怎么梳】；【标志特征：痣、疤、胡子等，没有就删掉】；看起来像【一句话说他是什么样的人】。真实的皮肤质感。排成上面一个大的、下面两个小的：
 
-BOTTOM ROW, a strip of small square macro detail photos, each with a small uppercase label above.
-Facial detail swatches include enough surrounding area to clearly recognize the body part, not just abstract texture.
-- HAIR TEXTURE: macro of hair strands showing real texture, color, sheen and ends
-- [FACIAL FEATURE] DETAIL: [description]
-- [TATTOO / PIERCING] DETAILS: [description]
-- SKIN TEXTURE: skin macro with real pores and natural tone variation
-- EYE COLOR: macro of one eye, detailed iris texture, natural lashes
-- MOUTH DETAIL: mouth area framed from just below the nose tip to the chin, horizontal crop, full lips, philtrum and mouth corners, lips naturally closed
-- [TOP NAME] DETAIL: [fabric/detail description]
-- [BOTTOMS NAME] DETAIL: [fabric/detail description]
-- SHOES DETAIL: [shoe close-up]
-- [ACCESSORY / PROP NAME] DETAIL: [close-up description]
-- COLOR PALETTE: four solid swatches taken from the character and outfit, with tiny labels below: "[color 1]", "[color 2]", "[color 3]", "[color 4]"
+上方大图：正面头肩像，正对镜头，中性表情，不笑。
 
-FOOTER: below a thin horizontal line, small uppercase sans-serif text spread evenly across the width:
-HEIGHT: [ ] CM    WEIGHT: [ ] KG    NATIONALITY: [ ]    OCCUPATION: [ ]    NOTES: [ ]
+下方两张小图并排：左边是严格的左侧面头肩像，头转满 90 度朝向画面左侧，是完全平的侧面轮廓，一点都不朝镜头偏转，能看清【鼻子、嘴唇、胡子（没有就删掉）、下颌线、下巴和耳朵】的完整轮廓。右边是严格的右侧面头肩像，头转满 90 度朝向画面右侧，和左边镜像对称。两个侧面都不能是四分之三侧面。
 
-Same person and same outfit in every panel. Clean grid layout. All detail swatches are real macro photographs with depth of field and texture, not flat color blocks. Ultra-detailed, 8K, realistic skin pores, no beautification, no stylization, no watermark.
-```
+三个头像都露出【最外面那件衣服，以及领口里面那层】。
 
-### 模式二 · 中文
+右半部分：两个并排的全身像，都没有头。
 
-```
-图1仅作为【版式模板】：严格复制它的整体布局、画面数量、各画面位置和比例、浅灰色摄影棚背景、标题字体、身高标尺、下排细节格排列和底部信息栏样式。不要使用图1中人物的长相、发型和服装。
+左边：正面全身，从肩膀拍到脚，站直，放松站姿，双臂自然垂在身体两侧，双脚完整入画。
 
-图2是【人物参考】：严格保持图2人物的面部五官、脸型、发型发色、肤色、体型，以及痣、雀斑、纹身等身份特征完全不变。所有画面必须是图2中的同一个人，人脸与图2保持100%一致。
+右边：从正后方拍的背面全身，和正面全身的大小、取景、站姿、光线、鞋子完全一致。
 
-重要：上排前两个画面（FRONT (NO HEAD)、SIDE (NO HEAD)）的画面上沿裁切在锁骨上方的脖子位置，下巴、嘴巴和头发都不能出现在画面中。
+两个全身像里，头和脖子都不存在，原本头和脖子的位置是干净的灰色背景：没有头，没有脖子，没有裁切线，没有渐隐。身体是有体积的实心人体，不是悬空的空衣服：【上衣】撑在真实的肩膀和躯干上，袖子里有手臂，袖口露出手。
 
-【人物信息】[年龄]岁，[国籍]，职业[职业]，身高[ ]cm，体重[ ]kg。
+体型：【身高和体型，写两三个具体特点】。两个全身像的身材比例完全一致。
 
-【服装】忽略图2中人物原本的穿着，换成以下服装：
-- 上衣：[颜色 + 款式 + 面料 + 细节]
-- 下装：[ ]
-- 鞋子：[ ]
-- 配饰：[ ]
-- 手持道具：[ ]
-服装合身自然，有真实的褶皱和垂坠感，所有画面中服装完全一致。
+服装，所有画面完全一致：【外层：颜色、面料、版型、领子、口袋、袖子、怎么穿】。【里层：颜色、领口、松紧】。【裤子或裙子：版型、颜色、水洗、裤脚、腰带】。【鞋子：款式、颜色、鞋底、鞋带、新旧】。正面全身能清楚看到【正面的关键细节】；背面全身能看到【背面的关键细节】。
 
-整体风格：写实摄影风格角色设定展板，横版16:9，浅灰色（#D9D9D9）摄影棚背景，四周留白边，像印刷出来的服装设计展板。柔和均匀的棚拍布光，高端时尚画册摄影质感，真实相机拍摄效果。
+不要任何配饰：不要项链，不要链子，不要戒指，不要手表，不要手链，不要耳环耳钉，不要墨镜。手里不拿任何东西。衣服和鞋上不要 Logo，不要图案，不要印花，不要任何文字。
 
-【上排，从左到右5个画面】
-1. FRONT (NO HEAD)：正面全身，从脖子处裁切，头部不入画，只拍到脖子到脚，双臂自然下垂。
-2. SIDE (NO HEAD)：右侧面全身，从脖子处裁切，头部不入画，只拍到脖子到脚。
-3. BACK：背面全身，包含头部，展示后脑头发和服装背面细节。
-4. FRONT CLOSE-UP：大尺寸正面胸像特写，宽度约为全身图的两倍，从头顶到锁骨，清晰展示五官、皮肤特征、配饰和发型。
-5. TOP-DOWN VIEW：从正上方俯拍全身，人物微微低头，能看到头顶、肩膀、道具和鞋尖。
-画面最右侧有一把竖向身高标尺，刻度0–180，顶端和底端标注"CM"。
-每个画面上方有小号无衬线英文大写标题。
-
-【下排，一排小方格微距细节图，每格上方有小号英文大写标签】
-面部细节图要保留足够的周围区域，能一眼看出是哪个部位，不要只拍局部纹理。人物相关的细节严格依据图2人物的真实特征生成。
-- HAIR TEXTURE：发丝微距，展示图2人物的真实发质、发色和光泽
-- [人物最明显的面部特征] DETAIL：[描述]
-- SKIN TEXTURE：皮肤微距，真实毛孔和自然肤色不均
-- EYE COLOR：单只眼睛微距，虹膜纹理清晰，睫毛自然
-- MOUTH DETAIL：嘴部区域特写，取景从鼻尖下方到下巴，横向构图，完整展示双唇、人中和嘴角，嘴唇自然闭合
-- [上衣名称] DETAIL：[面料/细节描述]
-- [下装名称] DETAIL：[面料/细节描述]
-- SHOES DETAIL：[鞋子特写]
-- [配饰名称] DETAIL：[特写描述]
-- [道具名称] DETAIL：[特写描述；没有道具则删掉这一行]
-- COLOR PALETTE：4个纯色方块，取自人物和服装的主色，下方分别标注小字 "[颜色1]"、"[颜色2]"、"[颜色3]"、"[颜色4]"
-
-【底部信息栏】一条细横线下方，小号无衬线英文大写文字，左右分散排列：
-HEIGHT: [ ] CM    WEIGHT: [ ] KG    NATIONALITY: [ ]    OCCUPATION: [ ]    NOTES: [ ]
-
-要求：所有画面是图2中的同一个人、同一套服装；整洁的网格排版；细节图都是真实微距摄影，有景深和质感，不要纯色块；超高细节，8K，真实皮肤毛孔，不要美颜，不要插画风格化，不要水印。
+风格：写实摄影风格，干净的棚拍角色设定图，纯灰色背景，平而中性的棚拍光，哑光面料质感，35mm 镜头，各画面之间用细线分隔。
 ```
 
-### 模式二 · English
+开头那段填好之后，像这样：
 
-```
-Image 1 is ONLY a LAYOUT TEMPLATE: exactly replicate its overall layout, number of panels, panel positions and proportions, light grey studio background, title typography, height ruler, bottom row of detail swatches and footer style. Do NOT use the face, hairstyle or outfit of the person in Image 1.
-
-Image 2 is the CHARACTER REFERENCE: keep the person's facial features, face shape, hairstyle and hair color, skin tone, body type, and identifying marks (moles, freckles, tattoos) exactly the same. Every panel must show the same person from Image 2, with the face matching Image 2 exactly.
-
-IMPORTANT: in the first two top panels (FRONT (NO HEAD), SIDE (NO HEAD)) the top edge of the frame cuts at the base of the neck just above the collarbones — no chin, no mouth, no hair visible.
-
-CHARACTER INFO: [age] years old, [nationality], [occupation], [ ] cm, [ ] kg.
-
-OUTFIT: ignore the original clothing in Image 2 and dress the person in:
-- Top: [color + style + fabric + details]
-- Bottoms: [ ]
-- Shoes: [ ]
-- Accessories: [ ]
-- Handheld prop: [ ]
-Clothing fits naturally with realistic folds and drape, identical in every panel.
-
-STYLE: photorealistic character reference sheet, landscape 16:9, light grey (#D9D9D9) studio background with clean white margins, looks like a printed fashion design presentation board. Soft even studio lighting, high-end fashion catalog photography, shot on a real camera.
-
-TOP ROW, five panels, left to right:
-1. "FRONT (NO HEAD)": full-body front view, cropped at the neck, head out of frame, neck to feet only, arms relaxed at sides.
-2. "SIDE (NO HEAD)": full-body right profile, cropped at the neck, head out of frame, neck to feet only.
-3. "BACK": full-body back view WITH head, showing back of hair and back details of the outfit.
-4. "FRONT CLOSE-UP": large front bust portrait, about twice the width of the body panels, from top of head to collarbones, clearly showing facial features, skin details, accessories and hairstyle.
-5. "TOP-DOWN VIEW": overhead shot from directly above, person slightly looking down, showing top of head, shoulders, prop and shoe tips.
-A vertical height ruler on the far right, marked 0–180, labeled "CM" at top and bottom.
-Small uppercase sans-serif title above each panel.
-
-BOTTOM ROW, a strip of small square macro detail photos, each with a small uppercase label above.
-Facial detail swatches include enough surrounding area to clearly recognize the body part, not just abstract texture. Character details must be based strictly on the real features of the person in Image 2.
-- HAIR TEXTURE: macro of hair strands showing the real texture, color and sheen of the person in Image 2
-- [MOST DISTINCTIVE FACIAL FEATURE] DETAIL: [description]
-- SKIN TEXTURE: skin macro with real pores and natural tone variation
-- EYE COLOR: macro of one eye, detailed iris texture, natural lashes
-- MOUTH DETAIL: mouth area framed from just below the nose tip to the chin, horizontal crop, full lips, philtrum and mouth corners, lips naturally closed
-- [TOP NAME] DETAIL: [fabric/detail description]
-- [BOTTOMS NAME] DETAIL: [fabric/detail description]
-- SHOES DETAIL: [shoe close-up]
-- [ACCESSORY NAME] DETAIL: [close-up description]
-- [PROP NAME] DETAIL: [close-up description; delete this line if no prop]
-- COLOR PALETTE: four solid swatches taken from the character and outfit, with tiny labels below: "[color 1]", "[color 2]", "[color 3]", "[color 4]"
-
-FOOTER: below a thin horizontal line, small uppercase sans-serif text spread evenly across the width:
-HEIGHT: [ ] CM    WEIGHT: [ ] KG    NATIONALITY: [ ]    OCCUPATION: [ ]    NOTES: [ ]
-
-Same person from Image 2 and same outfit in every panel. Clean grid layout. All detail swatches are real macro photographs with depth of field and texture, not flat color blocks. Ultra-detailed, 8K, realistic skin pores, no beautification, no stylization, no watermark.
+```text
+左半部分：同一个男人的三个头像，三个头像必须是同一个人，长相完全一致：32 岁，东亚人；偏长的方脸，下颌线清晰，下巴略宽；浓密的平直眉，眉尾略往下；内双，眼型细长，眼尾微微下垂，深棕色眼睛；鼻梁中等高度，鼻头略圆；嘴唇偏薄，嘴角平直；偏暖的小麦色皮肤，脸颊有几颗浅色雀斑；黑色短发，两侧推短，头顶留长往后梳，额前一缕碎发；左边眉骨上有一道浅疤，下巴有短胡茬；看起来像一个沉默寡言、有点疲惫的修车师傅。真实的皮肤质感。排成上面一个大的、下面两个小的：
 ```
 
-### 模式二的服装换法
+几个小技巧：
 
-模式二的【服装】那一段，按情况换成下面一句：
+- **写不出五官？** 让 AI 帮你写：对它说「帮我设计一个 30 岁左右的修车师傅角色，按年龄、脸型、眉毛、眼睛、鼻子、嘴唇、皮肤、发型、标志特征、气质这几项写出来」，再把结果填进去。
+- **别写真人名字。** 想参考某个演员的样子，就把他的特点拆成文字写；直接写名字很多平台会拒绝，也容易侵犯肖像权。
+- **每次生成出来的人会有点不一样。** 这是没有参考图的代价。多生成几张，挑一张满意的，以后所有镜头都拿这张设定图当参考，别再每次重新用文字描述。
 
-- **保留照片里的衣服**：`【服装】保持图2人物身上的服装完全不变，包括颜色、款式、面料、图案和Logo位置。具体为：[上衣]，[下装]，[鞋子]，[配饰]。图2中看不到的部分按以上描述补全。`
-- **用第三张图的衣服**（再上传图3）：`【服装】让图2人物穿上图3中的服装，严格还原图3服装的颜色、款式、面料、图案和细节，不要使用图3中模特的长相。`
+## 让 AI 自动写：character-sheet-prompter Skill
+
+不想自己填【 】，可以装这个 Skill。发一张人物图给你的 AI，它会自己看图，把发型、眼睛、体型、从上到下每一件衣服都写进提示词，交给你一段完整的、能直接用的提示词。它只支持**有参考图**的情况（模版一），没有图它会停下来问你要。
+
+**安装**
+
+[下载 character-sheet-prompter（ZIP，5 KB）](files/dk-character-sheet-prompter.zip)
+
+下载下来，**直接交给你的 AI 就行**。Claude Code、Codex、Gemini CLI、Cursor 这类 AI 编程工具都可以：把 zip 拖进对话框（或者告诉它文件在哪），说一句：
+
+```text
+帮我把这个 skill 装好
+```
+
+它会自己解压、放到对的文件夹。装好后重新打开一下工具。
+
+**用网页版？** claude.ai 可以在设置的 Skills 里直接上传这个 zip；ChatGPT、Gemini 网页版这类不支持 Skill 的，把压缩包里 `SKILL.md` 的内容复制进对话，说一句「按这个规则帮我工作」。
+
+装好以后正常说话就行，比如发一张人物图，说「做个角色设定图提示词」，AI 会自动用上它。
+
+**使用**
+
+发一张人物图，然后说：
+
+```text
+用这张图做一个角色设定图提示词
+```
+
+想换衣服就一起说：
+
+```text
+用这张图做角色设定图，衣服换成黑色皮夹克、白T恤、深色牛仔裤和黑色马丁靴
+```
+
+- 不满意就直接说哪里不对，比如「侧面还是有点转向镜头」，它每次都会**整段重写**，不会只给你改的那一句。
+- 如果你的 AI 连接了 **Higgsfield**，还可以让它直接生成：它会先问你用哪个模型，不会自己替你选，默认 16:9、2K。
+- 有多张参考图（比如正面加侧面）就按顺序上传，它会以正面那张为准。
+
+这个 Skill 的作者是 **Dan Kieft**，原版免费发布在 [dankieft.com/skills](https://www.dankieft.com/skills)，本站只做转载分享，压缩包里的 README.txt 写明了出处。Skill 原文是英文，你用中文说话就行。
+
+## 服装要写多细
+
+服装那一段写得越细，每个画面越一致。像这样，每件衣服都写到**颜色、面料、版型、扣子、袖子、新旧**：
+
+```text
+服装，所有画面完全一致：一件藏青色水洗帆布工装夹克，拉链拉到胸口，立领，左右各一个贴袋，袖口有按扣，衣摆到胯部，肘部有轻微磨旧。里面是一件燕麦色罗纹高领针织衫，贴身。宽松直筒的炭灰色羊毛西裤，裤线笔直，裤脚盖住半个鞋面，不系腰带。深棕色系带马丁短靴，黑色厚橡胶底，鞋头有几道细小划痕。
+```
+
+## 几条规矩
+
+- **手里什么都不拿。** 角色的标志性物品要"穿戴"在身上，比如挂在腰上、背在背上，不要拿在手里。
+- **默认没有配饰。** 如果角色真的离不开某件配饰（比如一副眼镜），就在提示词里写上这件，再把排除清单里对应那项删掉，其他的照样排除。
+- **一切都是中性的。** 不笑，不摆姿势，头摆正不歪。设定图是参考资料，不是海报。
+- **改提示词就整段重写再发。** 不要只在对话里补一句"把头去掉"，AI 很容易顾此失彼。
+- 按人物调整说法：小孩就删掉胡子那一项，女性把"男人"换成"女人"。用模版一时，参考图里看不出来的，不要硬写。
 
 ## 出图不理想怎么办
 
-- **前两格还是带头**：先出完整图，再用局部编辑（ChatGPT 选区编辑、即梦局部重绘）对前两格说"向下裁切，去掉头部，只保留脖子以下"。
-- **人脸跑偏**：把面部特写单独生成一次，或者拆开生成：先出正面全身，满意后拿它去生成其他视图，最后自己拼版。
-- **新人物长得像模版里的人**：在开头再强调一次"新人物长相必须与参考图人物明显不同"。
-- **图上文字乱码**：换 ChatGPT 或 Gemini；或者出图后在 PS、Canva 里补标签。
-- **被美颜**：加"不要美颜，保留皮肤瑕疵"。
+| 出现的问题 | 在提示词里这样改 |
+|---|---|
+| 侧面变成了四分之三侧面 | 再强调一遍「转满 90 度」「完全平的侧面轮廓」「一点都不朝镜头偏转」 |
+| 全身像上冒出头或一截脖子 | 再强调一遍「没有头，没有脖子，没有裁切线，没有渐隐」 |
+| 全身像像空衣服飘着 | 把「身体是有体积的实心人体……袖口露出手」那句完整保留，不要删短 |
+| 正面和背面对不上 | 再强调一遍「大小、取景、站姿、光线、鞋子完全一致」 |
+| 鞋子或衣服上出现品牌 Logo | 鞋子只写通用描述，比如"白色低帮帆布鞋"，别写品牌名；保留「不要 Logo」那句 |
+| 脸和参考图不像（模版一） | 检查第一段是不是还写着 @image1，发型、眼睛这些具体特征有没有写上 |
+| 三个头像不像同一个人（模版二） | 五官写得再具体些，尤其是标志特征；保留「三个头像必须是同一个人」那句 |
+
+## 出处
+
+这套版式和写法来自 AI 短片创作者 **Dan Kieft** 的 Character Sheet Prompter（上面可以下载），他的免费工具都在 [dankieft.com/skills](https://www.dankieft.com/skills)。本页的两个中文模版由本站重新整理。
 
 ## 注意
 
