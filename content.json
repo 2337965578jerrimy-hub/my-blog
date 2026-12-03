@@ -97,7 +97,7 @@
     },
     {
       "slug": "dk-seedance-2-5-prompter",
-      "category": "skill",
+      "category": "ai",
       "cover": "assets/covers/dk-seedance-2-5-prompter.svg",
       "title": "Seedance 2.5 提示词 Skill",
       "date": "2026-12-03",
@@ -207,7 +207,7 @@
     },
     {
       "name": "Seedance 2.5 提示词 Skill",
-      "category": "skill",
+      "category": "ai",
       "post": "dk-seedance-2-5-prompter",
       "file": "files/dk-seedance-2-5-prompter.zip",
       "size": "8 KB",
