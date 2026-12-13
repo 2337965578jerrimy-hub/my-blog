@@ -20,9 +20,26 @@
       "id": "ai",
       "name": "AI 创作",
       "desc": "AI 视频、短片和图像创作的模板与方法。"
+    },
+    {
+      "id": "breakdown",
+      "name": "创作拆解",
+      "desc": "AI 创意视频的提示词、参考图和创作过程。"
     }
   ],
   "posts": [
+    {
+      "slug": "happywan-shortfilm",
+      "category": "breakdown",
+      "cover": "assets/happywan-shortfilm/p1-7-final.jpg",
+      "title": "《废墟片场》创作拆解",
+      "date": "2026-12-12",
+      "tags": [
+        "happywan",
+        "AI短片"
+      ],
+      "summary": "用 happywan 做电影级 AI 短片：电影感、资产图、白模预演，附三份完整提示词。"
+    },
     {
       "slug": "character-sheet-prompt",
       "category": "ai",
