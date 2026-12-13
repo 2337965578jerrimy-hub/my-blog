@@ -96,6 +96,18 @@
       "summary": "从故事到剧本、参考图提示词，再到每个镜头的 Seedance 提示词，一步一步陪你把短片想清楚。"
     },
     {
+      "slug": "ai-realism",
+      "category": "ai",
+      "cover": "assets/covers/ai-realism.svg",
+      "title": "电影感视频提示词 Skill",
+      "date": "2026-12-12",
+      "tags": [
+        "Seedance",
+        "电影感"
+      ],
+      "summary": "把剧本和想法写成电影级的 Seedance 2.5 提示词：第一帧、机位、光线、表演和锁定一次写清。"
+    },
+    {
       "slug": "dk-seedance-2-5-prompter",
       "category": "ai",
       "cover": "assets/covers/dk-seedance-2-5-prompter.svg",
@@ -204,6 +216,14 @@
       "file": "files/dk-character-sheet-prompter.zip",
       "size": "5 KB",
       "desc": "让 Claude 看图自动写角色设定图提示词。作者 Dan Kieft"
+    },
+    {
+      "name": "电影感视频提示词 Skill",
+      "category": "ai",
+      "post": "ai-realism",
+      "file": "files/ai-realism.zip",
+      "size": "10 KB",
+      "desc": "写电影级的 Seedance 2.5 视频提示词。"
     },
     {
       "name": "Seedance 2.5 提示词 Skill",

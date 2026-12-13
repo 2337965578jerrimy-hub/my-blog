@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+<defs><linearGradient id="ar-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9f0a"/><stop offset="1" stop-color="#64d2ff"/></linearGradient></defs>
+<rect width="640" height="400" fill="#000"/>
+<g fill="none" stroke="url(#ar-g)" stroke-width="6" stroke-linecap="round">
+<path d="M60 110 V60 H120"/><path d="M520 60 H580 V110"/><path d="M580 290 V340 H520"/><path d="M120 340 H60 V290"/>
+</g>
+<g opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.04;0.10;0.95;1"/><rect x="110" y="120" width="200" height="56" rx="14" fill="#ff9f0a"/><text x="210" y="157" fill="#000" font-size="24" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">FIRST FRAME</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.16;0.22;0.95;1"/><rect x="330" y="120" width="200" height="56" rx="14" fill="#ff6b3d"/><text x="430" y="157" fill="#fff" font-size="24" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">0.0–3.5s</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.28;0.34;0.95;1"/><rect x="110" y="196" width="200" height="56" rx="14" fill="#5e5ce6"/><text x="210" y="233" fill="#fff" font-size="24" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">HARD CUT</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.40;0.46;0.95;1"/><rect x="330" y="196" width="200" height="56" rx="14" fill="#64d2ff"/><text x="430" y="233" fill="#000" font-size="24" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">LOCKS</text></g>
+<circle cx="320" cy="300" r="9" fill="#ff453a"><animate attributeName="opacity" dur="1.2s" repeatCount="indefinite" values="1;0.2;1"/></circle>
+<text x="340" y="307" fill="#f5f5f7" font-size="20" font-family="ui-monospace, Menlo, monospace">REC</text>
+</svg>
